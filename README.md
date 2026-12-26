@@ -45,15 +45,47 @@ The Viewer replays four recorded 24-agent scenarios. Scrub the timeline,
 select an agent or turn on route overlays to see how an event unfolds.
 The [Viewer guide](viewer/README.md) explains how to build playback bundles.
 
-| Scenario | What to look for | Video |
-|---|---|---|
-| Routine baseline | Household routines, school trips and work over seven days | [Baseline MP4](assets/videos/kgc-abm-routine-baseline.mp4) |
-| A · Route disruption | Residents replan travel when route conditions change | [Branch A MP4](assets/videos/kgc-abm-branch-a-route-disruption.mp4) |
-| B · Caregiver handoff | A household coordinates a replacement caregiver | [Branch B MP4](assets/videos/kgc-abm-branch-b-caregiver-handoff.mp4) |
-| C · Public claim confirmation | A public claim circulates before formal confirmation | [Branch C MP4](assets/videos/kgc-abm-branch-c-public-claim-confirmation.mp4) |
+### Routine baseline
 
-To watch offline, open the MP4 files in `assets/videos/`. On GitHub, use
-**Download raw file** on the video page if the browser shows no preview.
+Follow residents through seven days of school trips, work and household routines.
+
+https://github.com/user-attachments/assets/4014a856-39b5-4a52-be99-8aed3a0a6f4a
+
+### Day 8 branches
+
+Expand a scenario to watch the replay.
+
+<details>
+<summary><strong>Branch A · Route disruption</strong></summary>
+
+See how residents replan their trips after a route disruption.
+
+https://github.com/user-attachments/assets/90995c60-775d-4040-a49b-a92b5f3af9e1
+
+</details>
+
+<details>
+<summary><strong>Branch B · Caregiver handoff</strong></summary>
+
+Watch a household arrange for another caregiver to take over.
+
+https://github.com/user-attachments/assets/04bda4ab-7e5d-4090-b26e-02c39a3cd5c7
+
+</details>
+
+<details>
+<summary><strong>Branch C · Public claim confirmation</strong></summary>
+
+Follow a public claim as it spreads before formal confirmation.
+
+https://github.com/user-attachments/assets/3299b232-6eb1-425d-84d1-b5b3a88b589f
+
+</details>
+
+**MP4 files** · [Baseline](assets/videos/kgc-abm-routine-baseline.mp4) · [Branch A](assets/videos/kgc-abm-branch-a-route-disruption.mp4) · [Branch B](assets/videos/kgc-abm-branch-b-caregiver-handoff.mp4) · [Branch C](assets/videos/kgc-abm-branch-c-public-claim-confirmation.mp4)
+
+On GitHub, open a file above and select **Download raw file**. For offline
+playback, open the MP4 files in `assets/videos/`.
 
 ## Installation
 
