@@ -1,0 +1,22 @@
+{
+  "event_id": "dev_after_work_connector_stress",
+  "name": "After-work connector stress",
+  "description": "Office connectors become unreliable during the normal return-home peak.",
+  "events": [
+    {
+      "type": "route_disruption",
+      "route_ids": ["route_office_market", "route_office_civic"],
+      "start_at": "2026-05-04T16:00:00",
+      "end_at": "2026-05-04T18:30:00",
+      "reliability": 0.28,
+      "travel_time_multiplier": 2.8,
+      "severity": "high",
+      "note": "Office connector reliability drop overlaps return-home travel."
+    }
+  ],
+  "expected_focus": {
+    "time_window": "16:00-18:30",
+    "route_ids": ["route_office_market", "route_office_civic"],
+    "continue_until": "18:30"
+  }
+}

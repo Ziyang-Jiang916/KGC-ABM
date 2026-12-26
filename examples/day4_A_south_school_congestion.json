@@ -1,0 +1,14 @@
+{
+  "branch_id": "day4_A_route_disruption",
+  "branches": ["A_route_disruption"],
+  "event_id": "day4_A_south_school_congestion",
+  "name": "Day4 A South Homes to School Congestion",
+  "event_type": "route_disruption",
+  "route_id": "route_south_school",
+  "severity": "high",
+  "start_at": "07:10",
+  "end_at": "08:45",
+  "travel_time_multiplier": 4.0,
+  "reliability": 0.25,
+  "description": "Morning crash or road work causes severe congestion on the direct South Homes -> School route, forcing routing via route_school_market or route_school_clinic detours."
+}

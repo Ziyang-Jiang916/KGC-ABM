@@ -1,0 +1,65 @@
+simulation:
+  tick_minutes: 10
+  decision_horizon_minutes: 60
+  start_datetime: '2026-05-04T06:00:00'
+  end_hour: 9
+  days: 3
+  default_agent_count: 24
+  random_seed: 7
+  checkpoint_every_rounds: 12
+  log_level: WARNING
+  run_name: sample_run_v2
+
+scoring:
+  semantic_weight: 0.25
+  structural_weight: 0.30
+  contextual_weight: 0.25
+  role_weight: 0.20
+  top_k_facts: 12
+  max_subgraph_hops: 2
+
+subgraph_activation:
+  default_node_budget: 40
+  default_edge_budget: 80
+  claim_support_node_budget: 50
+  coordination_node_budget: 60
+  developer_audit_node_budget: 120
+
+maintenance:
+  belief_decay_per_day: 0.08
+  archive_after_days: 3
+  habit_repeat_threshold: 2
+  weak_belief_threshold: 0.2
+  compress_episode_threshold: 2
+  reflection_archive_after_days: 7
+  repeated_replan_threshold: 2
+
+export:
+  export_neo4j_every_day: false
+  export_subgraphs: false
+  export_time_traces: true
+  export_decision_packets: false
+  export_activated_subgraphs: false
+
+experiment_mode:
+  name: full_kgc_abm
+  enable_belief_overlay: true
+  enable_typed_subgraph_activation: true
+  enable_maintenance: true
+  enable_event_triggered_reflection: true
+  enable_llm_decision: false
+  enable_graph_decision_trace: true
+  enable_claim_correction: true
+  enable_coordination_memory: true
+
+llm:
+  provider: mock
+  enabled: false
+  model: gpt-4.1-mini
+  api_key_env: KGC_ABM_API_KEY
+  base_url_env: KGC_ABM_BASE_URL
+  temperature: 0.1
+  timeout_seconds: 30
+  max_repair_attempts: 1
+
+scenario_path: data/scenarios/community_layout_v4_strict_format_only_fixed.yaml

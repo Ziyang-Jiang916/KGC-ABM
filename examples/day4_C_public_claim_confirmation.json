@@ -1,0 +1,43 @@
+{
+  "branch_id": "day4_C_public_claim_confirmation",
+  "branches": ["C_public_claim_confirmation"],
+  "template_usage": "branch_payload_template",
+  "note": "Use as a run-day8-branches branch payload template; this is not a direct inject-event template.",
+  "events": [
+    {
+      "event_id": "day4_C_public_tree_claim",
+      "event_type": "public_post",
+      "time": "07:30",
+      "sender_id": "agent_diego",
+      "channel_id": "channel_town_square",
+      "content": "I saw a fallen tree on North Homes -> Office Hub. Several lanes look blocked and traffic is moving very slowly.",
+      "claim_id": "claim_day4_C_tree_public",
+      "related_route_id": "route_north_office",
+      "source_type": "witness",
+      "confidence": 0.6,
+      "status": "tentative"
+    },
+    {
+      "event_id": "day4_C_official_tree_confirmation",
+      "event_type": "official_post_and_route_disruption",
+      "time": "07:40",
+      "sender_id": "system_official",
+      "channel_id": "channel_official",
+      "content": "Official update: a fallen tree is blocking lanes on North Homes -> Office Hub. Expect major delays until 09:30.",
+      "claim_id": "claim_day4_C_tree_official",
+      "related_route_id": "route_north_office",
+      "source_type": "official",
+      "confidence": 0.9,
+      "status": "supported",
+      "supports": "claim_day4_C_tree_public",
+      "route_disruption": {
+        "route_id": "route_north_office",
+        "start_at": "07:40",
+        "end_at": "09:30",
+        "travel_time_multiplier": 4.0,
+        "reliability": 0.25,
+        "severity": "high"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "event_id": "dev_route_office_market_delay_0830",
+  "name": "Developer injected Office-Market delay",
+  "route_id": "route_office_market",
+  "severity": "high",
+  "start_at": "2026-05-04T08:30:00",
+  "end_at": "2026-05-04T10:30:00",
+  "reliability": 0.25,
+  "travel_time_multiplier": 2.4,
+  "description": "Branch experiment: route_office_market becomes slow and unreliable during morning commute."
+}

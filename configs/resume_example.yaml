@@ -1,0 +1,24 @@
+# Optional override used by `resume-run --config`.
+simulation:
+  tick_minutes: 10
+  decision_horizon_minutes: 60
+  start_datetime: '2026-05-04T06:00:00'
+  end_time: '23:00'
+  end_hour: 24
+  days: 1
+  default_agent_count: 8
+  random_seed: 7
+  checkpoint_every_rounds: 6
+  progress_every_rounds: 3
+  log_action_payloads: false
+  log_level: INFO
+  run_name: resumed_branch
+
+experiment_mode:
+  name: heuristic_only
+
+llm:
+  provider: mock
+  enabled: false
+
+scenario_path: data/scenarios/community_layout_v4_strict_format_only_fixed.yaml

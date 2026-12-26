@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>KGC-ABM Animation Viewer</title>
+    <link rel="stylesheet" href="styles.css?v=20260706-overlap-fix" />
+  </head>
+  <body data-theme="light">
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">KG</div>
+          <div>
+            <h1>KGC-ABM Animation Viewer</h1>
+            <p>Trace-driven community simulation playback</p>
+          </div>
+        </div>
+        <div class="controls">
+          <label class="control">
+            <span>Experiment</span>
+            <select id="experimentSelect"></select>
+          </label>
+          <button id="playButton" class="primary-button" type="button">Play</button>
+          <button id="routeButton" class="ghost-button" type="button">Routes Off</button>
+          <button id="themeButton" class="ghost-button" type="button">Light Mode</button>
+          <label class="control small">
+            <span>Speed</span>
+            <select id="speedSelect">
+              <option value="1">1x</option>
+              <option value="5">5x</option>
+              <option value="10">10x</option>
+              <option value="30">30x</option>
+              <option value="60" selected>60x</option>
+              <option value="120">120x</option>
+            </select>
+          </label>
+          <button id="modeButton" class="ghost-button" type="button">Cinematic</button>
+          <button id="panelButton" class="ghost-button" type="button">Hide Panel</button>
+        </div>
+        <div class="clock">
+          <span id="dayLabel">Day</span>
+          <strong id="timeLabel">--:--</strong>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="map-stage">
+          <canvas id="mapCanvas" aria-label="KGC-ABM animated map"></canvas>
+          <div id="loadingOverlay" class="loading-overlay">
+            <strong>Loading animation data</strong>
+            <span>Run the bundle builder if this stays visible.</span>
+          </div>
+        </section>
+
+        <aside id="sidePanel" class="side-panel">
+          <section class="panel-section">
+            <h2 id="scenarioTitle">Scenario</h2>
+            <p id="scenarioSummary">Select an experiment to begin.</p>
+          </section>
+
+          <section class="panel-section">
+            <h3>Current Events</h3>
+            <div id="eventList" class="event-list"></div>
+          </section>
+
+          <section class="panel-section">
+            <h3>Messages</h3>
+            <div id="messageList" class="message-list"></div>
+          </section>
+
+          <section class="panel-section">
+            <h3>Selected Agent</h3>
+            <div id="agentDetails" class="agent-details">Click an agent on the map.</div>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="timeline">
+        <input id="timeSlider" type="range" min="0" max="10000" value="0" />
+        <div class="timeline-labels">
+          <span id="startLabel">Start</span>
+          <span id="endLabel">End</span>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="src/app.mjs?v=20260706-overlap-fix"></script>
+  </body>
+</html>

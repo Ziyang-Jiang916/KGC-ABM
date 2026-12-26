@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "image": {
+    "path": "assets/community_map.png",
+    "width": 1448,
+    "height": 1086
+  },
+  "places": {
+    "place_north_homes": {
+      "label": "North Homes",
+      "stop": [
+        298,
+        122
+      ],
+      "entry": [
+        316,
+        188
+      ],
+      "spread_radius": 18
+    },
+    "place_south_homes": {
+      "label": "South Homes",
+      "stop": [
+        164,
+        460
+      ],
+      "entry": [
+        141,
+        517
+      ],
+      "spread_radius": 18
+    },
+    "place_school": {
+      "label": "School",
+      "stop": [
+        502,
+        465
+      ],
+      "entry": [
+        459,
+        491
+      ],
+      "spread_radius": 18
+    },
+    "place_office_hub": {
+      "label": "Office Hub",
+      "stop": [
+        764,
+        102
+      ],
+      "entry": [
+        731,
+        138
+      ],
+      "spread_radius": 18
+    },
+    "place_market_square": {
+      "label": "Market Square",
+      "stop": [
+        832,
+        615
+      ],
+      "entry": [
+        750,
+        559
+      ],
+      "spread_radius": 18
+    },
+    "place_civic_hub": {
+      "label": "Civic Hub",
+      "stop": [
+        1221,
+        452
+      ],
+      "entry": [
+        1180,
+        480
+      ],
+      "spread_radius": 18
+    },
+    "place_clinic": {
+      "label": "Community Clinic",
+      "stop": [
+        253,
+        972
+      ],
+      "entry": [
+        388,
+        951
+      ],
+      "spread_radius": 18
+    },
+    "place_library": {
+      "label": "Neighborhood Library",
+      "stop": [
+        691,
+        974
+      ],
+      "entry": [
+        727,
+        950
+      ],
+      "spread_radius": 18
+    },
+    "place_neighborhood_park": {
+      "label": "Neighborhood Park",
+      "stop": [
+        1177,
+        916
+      ],
+      "entry": [
+        1104,
+        884
+      ],
+      "spread_radius": 18
+    }
+  },
+  "routes": {
+    "route_north_office": {
+      "source": "place_north_homes",
+      "target": "place_office_hub",
+      "polyline": [
+        [
+          324,
+          203
+        ],
+        [
+          545,
+          175
+        ],
+        [
+          723,
+          165
+        ]
+      ]
+    },
+    "route_north_school": {
+      "source": "place_north_homes",
+      "target": "place_school",
+      "polyline": [
+        [
+          325,
+          204
+        ],
+        [
+          373,
+          357
+        ],
+        [
+          432,
+          511
+        ]
+      ]
+    },
+    "route_south_school": {
+      "source": "place_south_homes",
+      "target": "place_school",
+      "polyline": [
+        [
+          141,
+          537
+        ],
+        [
+          359,
+          531
+        ],
+        [
+          431,
+          509
+        ]
+      ]
+    },
+    "route_south_clinic": {
+      "source": "place_south_homes",
+      "target": "place_clinic",
+      "polyline": [
+        [
+          140,
+          535
+        ],
+        [
+          218,
+          682
+        ],
+        [
+          403,
+          924
+        ]
+      ]
+    },
+    "route_school_market": {
+      "source": "place_school",
+      "target": "place_market_square",
+      "polyline": [
+        [
+          433,
+          509
+        ],
+        [
+          579,
+          527
+        ],
+        [
+          735,
+          534
+        ]
+      ]
+    },
+    "route_school_clinic": {
+      "source": "place_school",
+      "target": "place_clinic",
+      "polyline": [
+        [
+          434,
+          510
+        ],
+        [
+          436,
+          886
+        ],
+        [
+          405,
+          924
+        ]
+      ]
+    },
+    "route_office_market": {
+      "source": "place_office_hub",
+      "target": "place_market_square",
+      "polyline": [
+        [
+          723,
+          166
+        ],
+        [
+          721,
+          469
+        ],
+        [
+          737,
+          533
+        ]
+      ]
+    },
+    "route_office_civic": {
+      "source": "place_office_hub",
+      "target": "place_civic_hub",
+      "polyline": [
+        [
+          725,
+          164
+        ],
+        [
+          1068,
+          378
+        ],
+        [
+          1143,
+          491
+        ]
+      ]
+    },
+    "route_market_civic": {
+      "source": "place_market_square",
+      "target": "place_civic_hub",
+      "polyline": [
+        [
+          736,
+          532
+        ],
+        [
+          932,
+          510
+        ],
+        [
+          1144,
+          491
+        ]
+      ]
+    },
+    "route_market_library": {
+      "source": "place_market_square",
+      "target": "place_library",
+      "polyline": [
+        [
+          737,
+          531
+        ],
+        [
+          713,
+          785
+        ],
+        [
+          714,
+          922
+        ]
+      ]
+    },
+    "route_clinic_library": {
+      "source": "place_clinic",
+      "target": "place_library",
+      "polyline": [
+        [
+          405,
+          922
+        ],
+        [
+          714,
+          922
+        ]
+      ]
+    },
+    "route_library_park": {
+      "source": "place_library",
+      "target": "place_neighborhood_park",
+      "polyline": [
+        [
+          712,
+          921
+        ],
+        [
+          960,
+          924
+        ],
+        [
+          1081,
+          869
+        ]
+      ]
+    },
+    "route_civic_park": {
+      "source": "place_civic_hub",
+      "target": "place_neighborhood_park",
+      "polyline": [
+        [
+          1144,
+          490
+        ],
+        [
+          1142,
+          811
+        ],
+        [
+          1081,
+          868
+        ]
+      ]
+    }
+  }
+}

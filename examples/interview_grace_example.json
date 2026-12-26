@@ -1,0 +1,11 @@
+{
+  "command": "python -m kgc_abm.cli interview --checkpoint outputs/debug_mock_0600_2300/checkpoints/checkpoint_final.json --agent Grace --question 为什么没有按时完成通勤相关任务？ --save outputs/debug_mock_0600_2300/interview_grace.json",
+  "expected_fields": [
+    "answer",
+    "diagnosis",
+    "timeline_evidence",
+    "answer_quality_flags",
+    "cited_node_ids",
+    "cited_edge_ids"
+  ]
+}

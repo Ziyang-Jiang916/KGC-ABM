@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local secrets
+.env
+*.env
+!.env.example
+
+# Generated outputs
+outputs/
+output/
+validation_logs/
+logs/
+*.log
+data_raw/
+raw_data/
+viewer/sources.local.json
+
+# Large local archives and frozen data packages
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Local OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Combined release only
+/results/
+!assets/videos/
+!assets/videos/*.mp4

@@ -1,0 +1,22 @@
+{
+  "event_id": "dev_childcare_pickup_coordination_stress",
+  "name": "Childcare pickup coordination stress",
+  "description": "Afternoon route disruption overlaps childcare pickup and return-home windows.",
+  "events": [
+    {
+      "type": "route_disruption",
+      "route_ids": ["route_office_market", "route_office_civic", "route_school_market"],
+      "start_at": "2026-05-04T16:20:00",
+      "end_at": "2026-05-04T18:30:00",
+      "reliability": 0.25,
+      "travel_time_multiplier": 3.0,
+      "severity": "high",
+      "note": "Afternoon connector disruption stresses 16:40-17:15 childcare pickup obligations."
+    }
+  ],
+  "expected_focus": {
+    "responsibility_ids": ["resp_ava_pickup", "resp_zoe_pickup"],
+    "time_window": "16:40-17:15",
+    "continue_until": "18:30"
+  }
+}

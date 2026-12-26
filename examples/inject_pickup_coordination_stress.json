@@ -1,0 +1,32 @@
+{
+  "event_id": "dev_leo_pickup_coordination_stress",
+  "name": "Leo pickup coordination stress",
+  "description": "Diego is delayed by an office review during Leo's pickup window while connector routes are unreliable.",
+  "events": [
+    {
+      "type": "agent_unavailability",
+      "agent_id": "agent_diego",
+      "start_at": "2026-05-04T14:50:00",
+      "end_at": "2026-05-04T15:45:00",
+      "unavailable_until": "2026-05-04T15:45:00",
+      "note": "Unexpected office review blocks departure."
+    },
+    {
+      "type": "route_disruption",
+      "route_ids": ["route_office_market", "route_school_market"],
+      "start_at": "2026-05-04T15:00:00",
+      "end_at": "2026-05-04T16:20:00",
+      "reliability": 0.25,
+      "travel_time_multiplier": 3.5,
+      "severity": "high",
+      "note": "Connector disruption overlaps the Leo pickup responsibility window."
+    }
+  ],
+  "expected_focus": {
+    "primary_agent": "agent_diego",
+    "backup_agents": ["agent_fiona", "agent_karan"],
+    "beneficiary": "agent_leo",
+    "responsibility_id": "resp_leo_pickup",
+    "time_window": "15:20-15:50"
+  }
+}

@@ -1,0 +1,60 @@
+# OpenAI-compatible full-day config. end_time is explicit to avoid accidental midnight boundary ambiguity.
+simulation:
+  tick_minutes: 10
+  decision_horizon_minutes: 60
+  start_datetime: '2026-05-04T06:00:00'
+  end_hour: 24
+  days: 1
+  default_agent_count: 24
+  random_seed: 7
+  checkpoint_every_rounds: 6
+  log_level: INFO
+  run_name: community_demo_v2_llm
+  end_time: '23:00'
+scoring:
+  semantic_weight: 0.25
+  structural_weight: 0.3
+  contextual_weight: 0.25
+  role_weight: 0.2
+  top_k_facts: 12
+  max_subgraph_hops: 2
+subgraph_activation:
+  default_node_budget: 80
+  default_edge_budget: 160
+  claim_support_node_budget: 100
+  coordination_node_budget: 120
+  developer_audit_node_budget: 240
+maintenance:
+  belief_decay_per_day: 0.08
+  archive_after_days: 3
+  habit_repeat_threshold: 2
+  weak_belief_threshold: 0.2
+  compress_episode_threshold: 2
+  reflection_archive_after_days: 7
+  repeated_replan_threshold: 2
+export:
+  export_neo4j_every_day: true
+  export_subgraphs: true
+  export_time_traces: true
+  export_decision_packets: true
+  export_activated_subgraphs: true
+experiment_mode:
+  name: llm_enabled
+  enable_belief_overlay: true
+  enable_typed_subgraph_activation: true
+  enable_maintenance: true
+  enable_event_triggered_reflection: true
+  enable_llm_decision: true
+  enable_graph_decision_trace: true
+  enable_claim_correction: true
+  enable_coordination_memory: true
+llm:
+  provider: openai_compatible
+  enabled: true
+  model: qwen3.5-397b-a17b
+  api_key_env: KGC_ABM_API_KEY
+  base_url_env: KGC_ABM_BASE_URL
+  temperature: 0.1
+  timeout_seconds: 120
+  max_repair_attempts: 1
+scenario_path: data/scenarios/community_layout_v4_strict_format_only_fixed.yaml

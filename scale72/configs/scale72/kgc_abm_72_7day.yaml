@@ -1,0 +1,73 @@
+experiment_mode:
+  name: llm_enabled
+export:
+  export_activated_subgraphs: true
+  export_decision_packets: true
+  export_neo4j_every_day: false
+  export_subgraphs: true
+  export_time_traces: true
+llm:
+  api_key_env: KGC_ABM_API_KEY
+  base_url_env: KGC_ABM_BASE_URL
+  enabled: true
+  max_repair_attempts: 1
+  model: qwen3.6-plus
+  provider: openai_compatible
+  temperature: 0.1
+  timeout_seconds: 360
+maintenance:
+  archive_after_days: 3
+  belief_decay_per_day: 0.08
+  compress_episode_threshold: 2
+  habit_repeat_threshold: 2
+  reflection_archive_after_days: 7
+  repeated_replan_threshold: 2
+  weak_belief_threshold: 0.2
+scenario_path: data/scenarios/community_layout_72_scale_v1.yaml
+scoring:
+  contextual_weight: 0.25
+  max_subgraph_hops: 2
+  role_weight: 0.2
+  semantic_weight: 0.25
+  structural_weight: 0.3
+  top_k_facts: 12
+simulation:
+  checkpoint_every_rounds: 6
+  days: 7
+  decision_horizon_minutes: 60
+  default_agent_count: 0
+  end_hour: 24
+  end_time: '23:00'
+  log_level: INFO
+  random_seed: 7
+  run_name: scale72_kgc_abm_7day
+  start_datetime: '2026-05-04T06:00:00'
+  tick_minutes: 10
+subgraph_activation:
+  claim_support_node_budget: 160
+  coordination_node_budget: 180
+  default_edge_budget: 240
+  default_node_budget: 120
+  developer_audit_node_budget: 320
+decision_evidence:
+  top_k_facts_for_llm: 16
+  materialize_core_anchors: true
+  supporting_evidence_score_threshold: 0.65
+  min_supporting_evidence_to_materialize: 3
+  max_supporting_evidence_to_materialize: 7
+  store_full_evidence_in_properties: true
+  store_full_evidence_in_trace: true
+  materialize_edge_evidence_as_source_target_edges: false
+subgraph_traversal:
+  ego_channel_policy: message_or_claim_only
+  ego_communication_channel_terminal: true
+  ego_allow_channel_to_subscribers: false
+  ego_max_non_household_agents: 3
+  coordination_channel_policy: message_or_claim_only
+  coordination_expand_agents: backups_and_role_related
+  diffusion_channel_policy: expand_subscribers
+  diffusion_include_belief_edges: true
+habit_policy:
+  day1_route_learning_label: candidate_pattern
+  min_repetitions_for_habit: 3
+  min_days_for_habit: 2

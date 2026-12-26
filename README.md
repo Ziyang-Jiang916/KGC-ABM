@@ -1,152 +1,144 @@
 # KGC-ABM
 
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-2F6F4E)
-![LLM integration: OpenAI-compatible](https://img.shields.io/badge/LLM%20integration-OpenAI--compatible-555555)
+**[Download code and results (ZIP)](https://github.com/Ziyang-Jiang916/KGC-ABM/releases/download/tkde-v1.0/KGC-ABM-24-72.zip)** · [Release notes and checksum](https://github.com/Ziyang-Jiang916/KGC-ABM/releases/tag/tkde-v1.0) · [Paper](https://doi.org/10.1109/TKDE.2026.3762478) · [Reproducibility](REPRODUCIBILITY.md)
 
-> [!IMPORTANT]
-> **Peer-review access notice:** This public repository provides a complete
-> project overview and demonstration snapshot prepared for peer review. The
-> complete source code and supporting data are distributed through the private
-> Zenodo review package. Reviewers should use the Zenodo link provided in the
-> **Cover Letter** to access and download the complete source code and data.
-> Following acceptance, the complete source code will be added to this
-> repository, and the supporting data will be made publicly available through
-> Zenodo.
+KGC-ABM is a Python framework for agent-based modeling. A knowledge graph
+tracks places, tasks, relationships and events as a simulated community
+changes over time. The experiments follow 24 or 72 residents through seven
+days of daily routines, then explore three alternative events on Day 8.
 
-KGC-ABM is a knowledge-graph-centered framework for constructing and running
-agent-based simulations with evolving world state, agent-specific perspectives,
-event-driven interactions, and inspectable execution histories.
-
-![KGC-ABM Animation Viewer showing the Routine Baseline](assets/figures/kgc-abm-viewer-overview.png)
-
-*The Animation Viewer playing a routine community simulation.*
-
-## What KGC-ABM Provides
-
-- Graph-centered representation of agents, places, routes, tasks, events,
-  information, beliefs, relationships, and evolving simulation state.
-- Event-driven simulation scenarios with checkpoints and branches from a shared
-  state.
-- Configurable agent runtimes with heuristic, mock, and OpenAI-compatible modes.
-- Structured summaries, checkpoints, traces, diagnostics, and Neo4j-compatible
-  graph exports.
-- A browser-based Animation Viewer for inspecting movement, route conditions,
-  events, communication, and changing agent state.
-
-## Demonstrated Scenarios
-
-| Scenario | Description |
-|---|---|
-| Routine Baseline | Seven days of household routines, travel, work, school, and caregiving. |
-| Branch A: Route Disruption | Changed travel conditions and the resulting community response. |
-| Branch B: Caregiver Handoff | Caregiving coordination after an assigned caregiver becomes unavailable. |
-| Branch C: Public Claim Confirmation | Information exchange and response to a formally confirmed claim. |
-
-These scenarios are presented as a routine baseline followed by event-driven
-branches. The branches illustrate how a shared simulated environment can
-evolve under changes in mobility, availability, and public information.
-
-## Demonstration Videos
-
-### Routine Baseline
-
-Routine activity across the seven-day community simulation.
-
-https://github.com/user-attachments/assets/b4821a9f-2339-42fe-8b2d-159821f7eff9
-
-### Branch A: Route Disruption
-
-Agent movement and community activity after a route disruption.
-
-https://github.com/user-attachments/assets/144423a2-2b4b-40d8-afac-790a372be315
-
-### Branch B: Caregiver Handoff
-
-Coordination after the scheduled caregiver becomes unavailable.
-
-https://github.com/user-attachments/assets/2eb8aec9-2b24-4d56-9b88-98a2321fe274
-
-### Branch C: Public Claim Confirmation
-
-Communication and response to a formally confirmed claim.
-
-https://github.com/user-attachments/assets/bbf83ffb-c261-4f65-bb86-1366d0bf6fa7
-
-## Project Structure
-
-The complete project release is organized around the following components:
-
-```text
-src/kgc_abm/       Core simulation package
-configs/           Scenario and runtime configurations
-data/scenarios/    Community scenario definitions
-examples/          Scenario, checkpoint, interview, and graph examples
-viewer/            Animation Viewer, playback tools, and bundle builders
-docs/              Architecture, schema, output, and export references
-tests/             Core regression and packaging tests
-```
-
-The current public snapshot intentionally contains only the project overview,
-visual material, and licensing information. The complete implementation and
-the files listed above are available in the private Zenodo review package
-through the link in the **Cover Letter**.
-
-## Installing the Full Review Package
-
-The Public GitHub repository is a demonstration site rather than the source
-distribution during peer review. To install and run the project, download the
-complete source archive from the private Zenodo link provided in the **Cover
-Letter**, extract it, and run the following commands from the extracted
-`KGC-ABM-source-code/` directory.
-
-KGC-ABM requires Python 3.10 or newer.
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -e ".[test]"
-```
-
-On Linux or macOS, activate the environment with:
-
-```bash
-source .venv/bin/activate
-```
-
-Confirm the installation with:
-
-```powershell
-python -m kgc_abm.cli --help
-```
-
-For OpenAI-compatible model integration, copy `.env.example` to `.env` and
-provide the endpoint, model, and API key through the documented environment
-variables. Never commit a populated `.env` file.
+![KGC-ABM Animation Viewer showing the 24-agent community](assets/figures/kgc-abm-viewer-overview.png)
 
 ## Quick Start
 
-Run the lightweight smoke scenario without an external API key:
+Download and extract **KGC-ABM-24-72.zip** above. Open a terminal in the
+extracted `KGC-ABM` folder, where `README.md` and `scripts/` are located.
+Use Python 3.10 or newer. The following two commands use only the Python
+standard library and require no API key.
 
-```powershell
+**Check the published results** in a few seconds.
+
+```bash
+python scripts/verify_results.py
+```
+
+A successful check reports 32 trace hashes, 32 stage scores and 8 aggregate
+rows. Open `results/aggregate_metrics.csv` for the summary or
+`results/stage_times.csv` for simulation windows and measured runtimes.
+
+**Explore the community** in your browser.
+
+```bash
+python viewer/tools/serve_viewer.py --port 8765
+```
+
+Open [the local Viewer](http://127.0.0.1:8765/viewer/), select a scenario
+and press Play. Stop the server with Ctrl+C.
+
+> **Which download?** The combined ZIP includes the experimental results.
+> A Git clone and GitHub's automatic source archives include the simulation
+> code, videos and Viewer. Use the combined ZIP for `scripts/verify_results.py`.
+
+## Animation Viewer
+
+The Viewer replays four recorded 24-agent scenarios. Scrub the timeline,
+select an agent or turn on route overlays to see how an event unfolds.
+The [Viewer guide](viewer/README.md) explains how to build playback bundles.
+
+| Scenario | What to look for | Video |
+|---|---|---|
+| Routine baseline | Household routines, school trips and work over seven days | [Baseline MP4](assets/videos/kgc-abm-routine-baseline.mp4) |
+| A · Route disruption | Residents replan travel when route conditions change | [Branch A MP4](assets/videos/kgc-abm-branch-a-route-disruption.mp4) |
+| B · Caregiver handoff | A household coordinates a replacement caregiver | [Branch B MP4](assets/videos/kgc-abm-branch-b-caregiver-handoff.mp4) |
+| C · Public claim confirmation | A public claim circulates before formal confirmation | [Branch C MP4](assets/videos/kgc-abm-branch-c-public-claim-confirmation.mp4) |
+
+To watch offline, open the MP4 files in `assets/videos/`. On GitHub, use
+**Download raw file** on the video page if the browser shows no preview.
+
+## Installation
+
+To run a new simulation, use the extracted project or clone the repository.
+
+```bash
+git clone https://github.com/Ziyang-Jiang916/KGC-ABM.git
+cd KGC-ABM
+```
+
+Create a virtual environment in the project root.
+
+```bash
+python -m venv .venv
+```
+
+Activate it with `.\.venv\Scripts\Activate.ps1` in Windows PowerShell or
+`source .venv/bin/activate` on macOS and Linux. Then install the package.
+
+```bash
+python -m pip install -e ".[test]"
+python -m kgc_abm.cli --help
+```
+
+### Run a one-day example offline
+
+The smoke test uses a mock provider and 24 agents. No API key is needed.
+
+```bash
 python -m kgc_abm.cli run --config configs/smoke_test.yaml --out outputs/smoke_run
+```
+
+Inspect `outputs/smoke_run/run_summary.json` and the CSV files in
+`outputs/smoke_run/traces/`. To check the 72-agent scenario and the three
+branch mechanisms without model calls, run the following from the project root.
+
+```bash
+cd scale72
+python scripts/scale72/verify_offline.py
+cd ..
 ```
 
 ## Run the Baseline and Event Branches
 
-The following commands use PowerShell. First run the seven-day routine
-baseline:
+Choose a scale and preview the four commands for one run. These commands
+print a plan without starting the simulation.
+
+```bash
+python scripts/run_experiment.py --agents 24 --out outputs/run24
+python scripts/run_experiment.py --agents 72 --out outputs/run72
+```
+
+### Start a model-backed run
+
+1. Set `KGC_ABM_API_KEY` and `KGC_ABM_BASE_URL` in your shell for an
+   OpenAI-compatible service. See [the example variables](.env.example).
+   Keep credentials private.
+2. Check the model name in the [24-agent config](configs/formal_7day_llm_clean_schedule_v2_highbudget.yaml)
+   or the [72-agent config](scale72/configs/scale72/kgc_abm_72_7day.yaml).
+   The recorded experiments used `qwen3.6-plus` at temperature `0.1`.
+3. Choose **one** command below and use a new output directory for each run.
+   **`--execute` makes billable API calls.** Full runs can take hours and
+   create large checkpoints and local prompt logs.
+
+```bash
+python scripts/run_experiment.py --agents 24 --out outputs/run24 --execute
+python scripts/run_experiment.py --agents 72 --out outputs/run72 --execute
+```
+
+Each run creates `baseline_7day/` and three independent continuations
+(`day8_A/`, `day8_B/`, `day8_C/`) from the same Day-7 checkpoint. Each
+continuation models one alternative Day 8. The launcher keeps the two
+simulation implementations separate and never writes to `results/`.
+
+<details>
+<summary>Run the 24-agent baseline and branches manually in PowerShell</summary>
+
+The following commands also make model calls. Run the baseline first.
 
 ```powershell
 python -m kgc_abm.cli run `
   --config configs/formal_7day_llm_clean_schedule_v2_highbudget.yaml `
   --out outputs/routine_baseline `
-  --prompt-logging `
-  --audit-bundle
+  --prompt-logging --audit-bundle
 ```
-
-Then create Branch A, B, and C from the Day 7 checkpoint:
 
 ```powershell
 python -m kgc_abm.cli run-day8-branches `
@@ -154,134 +146,44 @@ python -m kgc_abm.cli run-day8-branches `
   --config configs/formal_7day_llm_clean_schedule_v2_highbudget.yaml `
   --out outputs/event_branches `
   --branches A_route_disruption B_caregiver_unavailable C_public_claim_confirmation `
-  --prompt-logging `
-  --audit-bundle
+  --prompt-logging --audit-bundle
 ```
 
-Formal model-backed runs can take substantial time and may incur provider
-charges. Natural-language responses can vary across providers and model
-versions even when the scenario and output schema remain unchanged.
+</details>
 
-## Simulation and Inspection
+## Experiment coverage
 
-The full implementation supports a routine baseline and event branches from
-serializable checkpoints. A completed run can provide:
+| Community | Independent runs | Baseline | Day-8 branches | Total stages |
+|---|---:|---|---|---:|
+| 24 agents | 5 | Days 1–7 | A, B, C per run | 20 |
+| 72 agents | 3 | Days 1–7 | A, B, C per run | 12 |
 
-- run summaries and graph statistics;
-- resumable checkpoints;
-- time-ordered activity, movement, belief, coordination, maintenance, and
-  graph-evolution traces;
-- aggregated diagnostics and graph exports;
-- compact playback bundles for the Animation Viewer.
+The combined archive contains selected KGC-ABM task and movement traces,
+branch audits, timings and graph statistics. New model calls can yield
+different responses. The archived traces let you check the reported task
+metrics without rerunning the model. Checkpoints and raw model logs are
+excluded, so the archive cannot resume historical simulations.
 
-Each run writes to the selected output directory. Typical artifacts include
-`run_summary.json`, `checkpoints/`, `traces/`, `analysis/`, and `exports/`.
-Additional runtime records and materialized graph views are also available for
-inspection in the complete source package.
+This release covers the baseline and Day-8 KGC-ABM experiments. The
+Text-memory comparison, 14-day extensions and ablation studies are outside
+its scope. See [Reproducibility](REPRODUCIBILITY.md) for the exact scoring
+rules, source revisions and timing coverage.
 
-The full output tree may also contain:
+## Development
 
-- `decision_packets/`: structured runtime records linking graph evidence,
-  agent state, and processing results;
-- `activated_subgraphs/`: graph views materialized during agent processing;
-- `audit_bundle/`: an optional compact bundle of selected summaries and traces.
+Run `python -m pytest -q` for the default Python test suite. With Node.js
+installed, run `node viewer/tests/playback_core.test.mjs` for playback tests.
 
-The Viewer can be started from the extracted source package with:
+[Architecture](docs/ARCHITECTURE.md) · [Graph schema](docs/GRAPH_SCHEMA.md) · [Run outputs](docs/RUN_OUTPUTS.md) · [Neo4j export](docs/NEO4J_EXPORT.md) · [Contributing](CONTRIBUTING.md)
 
-```powershell
-python viewer/tools/serve_viewer.py --port 8765
-```
+## Citation
 
-Open <http://127.0.0.1:8765/viewer/> and select the Routine Baseline or any of
-the three event branches. The Viewer provides manual playback, speed control,
-timeline scrubbing, route overlays, themes, cinematic mode, and agent
-inspection. The videos above provide the public demonstration during peer
-review; the Viewer source and complete playback tools are included in the
-Zenodo source package.
-
-### Viewer Behavior
-
-The Animation Viewer is a trace-driven playback interface. It does not call an
-LLM and does not rerun the simulator. Instead, it loads compact animation
-bundles generated from completed simulation outputs and presents agent
-movement, route state, events, messages, and selected-agent details on the
-project map.
-
-### Included Playback Bundles
-
-The Zenodo source package includes four prepared bundles under
-`viewer/animation_data/`:
-
-| File | Scenario |
-|---|---|
-| `routine.json` | Seven-day Routine Baseline |
-| `branch_a.json` | Branch A: Route Disruption |
-| `branch_b.json` | Branch B: Caregiver Handoff |
-| `branch_c.json` | Branch C: Public Claim Confirmation |
-
-These files retain only the structured state, movement, route, message, event,
-and chapter data required for playback. They are compact derived artifacts and
-are not substitutes for the complete raw simulation outputs distributed in the
-Zenodo data package.
-
-### Regenerating Viewer Bundles
-
-Users with compatible KGC-ABM run outputs can regenerate animation bundles with
-`viewer/tools/build_animation_bundle.py`. Run the following command from the
-extracted source package to inspect the required arguments:
-
-```powershell
-python viewer/tools/build_animation_bundle.py --help
-```
-
-The generated bundle can then be registered with the Viewer and served through
-`viewer/tools/serve_viewer.py`.
-
-### Viewer Data License
-
-The Viewer software is licensed under Apache-2.0. The four derived animation
-data bundles are licensed separately under the
-[Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/).
-The corresponding `LICENSE_DATA.txt` is included with the animation bundles in
-the Zenodo source package.
-
-The complete source package also includes the following technical references:
-
-- `docs/ARCHITECTURE.md`
-- `docs/GRAPH_SCHEMA.md`
-- `docs/RUN_OUTPUTS.md`
-- `docs/NEO4J_EXPORT.md`
-
-## Verification
-
-From the extracted source package, run the Python regression suite and the
-Viewer playback checks with:
-
-```powershell
-pytest -q
-node viewer/tests/playback_core.test.mjs
-```
-
-The complete source package includes the tests and the files required for
-these checks. Generated `outputs/`, logs, caches, and populated `.env` files
-should remain outside the repository.
-
-## Full Release Access
-
-During peer review, the complete source code and supporting data are available
-through the private Zenodo review package. The access link is intentionally
-provided through the **Cover Letter** rather than published here.
-
-After acceptance:
-
-1. The complete source code will be added to this repository.
-2. The supporting data will be released through the corresponding Zenodo
-   record.
-3. This README will be updated from the review snapshot to the full public
-   release documentation.
-4. The repository URL will remain unchanged.
+Ziyang Jiang, Guangyao Chen, and Zhao Xu. “KGC-ABM: A Knowledge-Graph-Centered
+Framework for Agent-Based Modeling.” *IEEE Transactions on Knowledge and Data
+Engineering*. [doi:10.1109/TKDE.2026.3762478](https://doi.org/10.1109/TKDE.2026.3762478).
 
 ## License
 
-Project materials are provided under the terms in [LICENSE](LICENSE), with
-additional attribution information in [NOTICE](NOTICE).
+The software uses the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE)
+for attribution. The [Viewer bundles](viewer/animation_data/LICENSE_DATA.txt)
+and selected results in the combined archive use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -1,0 +1,37 @@
+{
+  "defaultExperiment": "routine",
+  "experiments": [
+    {
+      "id": "routine",
+      "label": "Routine Baseline",
+      "kind": "routine",
+      "bundle": "animation_data/routine.json",
+      "defaultStartTime": "2026-05-04T06:00:00",
+      "defaultEndTime": "2026-05-10T22:50:00"
+    },
+    {
+      "id": "branch_a",
+      "label": "Branch A: Route Disruption",
+      "kind": "route_disruption",
+      "bundle": "animation_data/branch_a.json",
+      "defaultStartTime": "2026-05-11T06:00:00",
+      "defaultEndTime": "2026-05-11T22:50:00"
+    },
+    {
+      "id": "branch_b",
+      "label": "Branch B: Caregiver Handoff",
+      "kind": "caregiver_handoff",
+      "bundle": "animation_data/branch_b.json",
+      "defaultStartTime": "2026-05-11T06:00:00",
+      "defaultEndTime": "2026-05-11T22:50:00"
+    },
+    {
+      "id": "branch_c",
+      "label": "Branch C: Public Claim Confirmation",
+      "kind": "claim_confirmation",
+      "bundle": "animation_data/branch_c.json",
+      "defaultStartTime": "2026-05-11T06:00:00",
+      "defaultEndTime": "2026-05-11T22:50:00"
+    }
+  ]
+}

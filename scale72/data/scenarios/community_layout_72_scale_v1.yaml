@@ -1,0 +1,4704 @@
+metadata:
+  name: micro_urban_daily_life_demo_v4
+  description: 'Compact Liu-inspired community scenario for KGC-ABM. The topology
+    is rebuilt as a reduced 9-node grid with two residential clusters, one merged
+    school node, one office hub, one civic hub, one market, one clinic, one library,
+    and one park. The file preserves the same overall schema style as community_demo.yaml.
+
+    '
+organizations:
+- id: org_office_collective
+  name: Office Collective
+- id: org_school_admin
+  name: School Admin
+- id: org_clinic
+  name: Community Clinic
+- id: org_market_coop
+  name: Market Cooperative
+- id: org_city_admin
+  name: City Admin Office
+- id: org_civic_hub
+  name: Civic Hub Services
+- id: org_library
+  name: Neighborhood Library
+places:
+- id: place_north_homes
+  name: North Homes
+  place_type: residential_cluster
+  role_tags:
+  - residential
+- id: place_south_homes
+  name: South Homes
+  place_type: residential_cluster
+  role_tags:
+  - residential
+- id: place_school
+  name: School
+  place_type: school
+  role_tags:
+  - education
+  - care
+- id: place_office_hub
+  name: Office Hub
+  place_type: office
+  role_tags:
+  - work
+- id: place_market_square
+  name: Market Square
+  place_type: market
+  role_tags:
+  - market
+  - public
+- id: place_civic_hub
+  name: Civic Hub
+  place_type: civic
+  role_tags:
+  - civic
+  - public
+- id: place_clinic
+  name: Community Clinic
+  place_type: clinic
+  role_tags:
+  - health
+- id: place_library
+  name: Neighborhood Library
+  place_type: civic
+  role_tags:
+  - public
+  - leisure
+  - indoor
+- id: place_neighborhood_park
+  name: Neighborhood Park
+  place_type: park
+  role_tags:
+  - leisure
+  - public
+layout:
+  nodes:
+  - id: node_1
+    place_id: place_north_homes
+    x: 0.18
+    y: 0.82
+    liu_original_node: 1
+  - id: node_2
+    place_id: place_office_hub
+    x: 0.48
+    y: 0.84
+    liu_original_node: 12
+  - id: node_3
+    place_id: place_civic_hub
+    x: 0.74
+    y: 0.6
+    liu_original_node: 7
+  - id: node_4
+    place_id: place_south_homes
+    x: 0.08
+    y: 0.58
+    liu_original_node: 4
+  - id: node_5
+    place_id: place_school
+    x: 0.28
+    y: 0.58
+    liu_original_node: 5
+  - id: node_6
+    place_id: place_market_square
+    x: 0.48
+    y: 0.58
+    liu_original_node: 6
+  - id: node_7
+    place_id: place_clinic
+    x: 0.28
+    y: 0.3
+    liu_original_node: 9
+  - id: node_8
+    place_id: place_library
+    x: 0.48
+    y: 0.3
+    liu_original_node: 10
+  - id: node_9
+    place_id: place_neighborhood_park
+    x: 0.74
+    y: 0.3
+    liu_original_node: 11
+facilities:
+- id: facility_school
+  name: School Facility
+  place_id: place_school
+  facility_type: school_childcare
+  open_hour: 7
+  close_hour: 18
+  open_time: 07:30
+  close_time: '18:00'
+  services: &id001
+  - school
+  - childcare
+  student_arrival_deadline: 08:30
+  staff_arrival_deadline: 08:30
+  staff_shift_end: '17:00'
+  staff_latest_departure: '18:00'
+  pickup_start: '17:00'
+  pickup_deadline: '18:00'
+- id: facility_office
+  name: Office Hub Facility
+  place_id: place_office_hub
+  facility_type: office
+  open_hour: 8
+  close_hour: 19
+  open_time: 08:00
+  close_time: '19:00'
+  staff_arrival_deadline: 09:00
+  staff_shift_end: '17:30'
+- id: facility_market
+  name: Market Square Facility
+  place_id: place_market_square
+  facility_type: market
+  open_hour: 8
+  close_hour: 20
+  open_time: 08:00
+  close_time: '20:00'
+  staff_arrival_deadline: 09:00
+  staff_shift_end: '17:00'
+- id: facility_clinic
+  name: Community Clinic Facility
+  place_id: place_clinic
+  facility_type: clinic
+  open_hour: 8
+  close_hour: 18
+  open_time: 08:00
+  close_time: '18:00'
+  staff_arrival_deadline: 09:00
+  staff_shift_end: '17:30'
+- id: facility_civic
+  name: Civic Hub Facility
+  place_id: place_civic_hub
+  facility_type: civic
+  open_hour: 8
+  close_hour: 19
+  open_time: 08:00
+  close_time: '19:00'
+  staff_arrival_deadline: 09:00
+  staff_shift_end: '17:30'
+- id: facility_library
+  name: Neighborhood Library Facility
+  place_id: place_library
+  facility_type: library
+  open_hour: 8
+  close_hour: 18
+  open_time: 08:00
+  close_time: '18:00'
+- id: facility_park
+  name: Neighborhood Park Facility
+  place_id: place_neighborhood_park
+  facility_type: park
+  open_hour: 6
+  close_hour: 22
+  open_time: 06:00
+  close_time: '22:00'
+resources:
+- id: resource_school_gate
+  name: School Gate
+  place_id: place_school
+  resource_type: entry_queue
+- id: resource_market_checkout
+  name: Market Checkout
+  place_id: place_market_square
+  resource_type: service_queue
+- id: resource_clinic_desk
+  name: Clinic Desk
+  place_id: place_clinic
+  resource_type: service_queue
+- id: resource_upper_connector
+  name: Upper Connector
+  place_id: place_office_hub
+  resource_type: mobility
+routes:
+- id: route_north_office
+  name: North Homes to Office Hub
+  source_place: place_north_homes
+  target_place: place_office_hub
+  base_travel_minutes: 7
+  route_availability: true
+  route_reliability: 0.95
+- id: route_north_school
+  name: North Homes to School
+  source_place: place_north_homes
+  target_place: place_school
+  base_travel_minutes: 5
+  route_availability: true
+  route_reliability: 0.96
+- id: route_south_school
+  name: South Homes to School
+  source_place: place_south_homes
+  target_place: place_school
+  base_travel_minutes: 4
+  route_availability: true
+  route_reliability: 0.96
+- id: route_south_clinic
+  name: South Homes to Clinic
+  source_place: place_south_homes
+  target_place: place_clinic
+  base_travel_minutes: 6
+  route_availability: true
+  route_reliability: 0.95
+- id: route_school_market
+  name: School to Market Square
+  source_place: place_school
+  target_place: place_market_square
+  base_travel_minutes: 4
+  route_availability: true
+  route_reliability: 0.97
+- id: route_school_clinic
+  name: School to Clinic
+  source_place: place_school
+  target_place: place_clinic
+  base_travel_minutes: 5
+  route_availability: true
+  route_reliability: 0.96
+- id: route_office_market
+  name: Office Hub to Market Square
+  source_place: place_office_hub
+  target_place: place_market_square
+  base_travel_minutes: 5
+  route_availability: true
+  route_reliability: 0.93
+  bottleneck: true
+- id: route_office_civic
+  name: Office Hub to Civic Hub
+  source_place: place_office_hub
+  target_place: place_civic_hub
+  base_travel_minutes: 6
+  route_availability: true
+  route_reliability: 0.91
+  bottleneck: true
+- id: route_market_civic
+  name: Market Square to Civic Hub
+  source_place: place_market_square
+  target_place: place_civic_hub
+  base_travel_minutes: 4
+  route_availability: true
+  route_reliability: 0.96
+- id: route_market_library
+  name: Market Square to Library
+  source_place: place_market_square
+  target_place: place_library
+  base_travel_minutes: 4
+  route_availability: true
+  route_reliability: 0.97
+- id: route_clinic_library
+  name: Clinic to Library
+  source_place: place_clinic
+  target_place: place_library
+  base_travel_minutes: 4
+  route_availability: true
+  route_reliability: 0.96
+- id: route_library_park
+  name: Library to Neighborhood Park
+  source_place: place_library
+  target_place: place_neighborhood_park
+  base_travel_minutes: 4
+  route_availability: true
+  route_reliability: 0.97
+- id: route_civic_park
+  name: Civic Hub to Neighborhood Park
+  source_place: place_civic_hub
+  target_place: place_neighborhood_park
+  base_travel_minutes: 5
+  route_availability: true
+  route_reliability: 0.96
+channels:
+- id: channel_town_square
+  name: Town Square Feed
+  channel_type: public
+  visibility: public
+  owner_org_id: org_civic_hub
+- id: channel_official
+  name: Official Bulletin
+  channel_type: public
+  visibility: public
+  owner_org_id: org_city_admin
+- id: channel_school
+  name: School Bulletin
+  channel_type: public
+  visibility: public
+  owner_org_id: org_school_admin
+- id: channel_clinic
+  name: Clinic Updates
+  channel_type: public
+  visibility: public
+  owner_org_id: org_clinic
+households:
+- id: household_alvarez
+  name: Alvarez Household
+  home_place: place_north_homes
+  member_ids:
+  - agent_diego
+  - agent_fiona
+  - agent_leo
+- id: household_chen
+  name: Chen Household
+  home_place: place_north_homes
+  member_ids:
+  - agent_mei
+  - agent_jun
+  - agent_ava
+- id: household_silva
+  name: Silva Household
+  home_place: place_north_homes
+  member_ids:
+  - agent_marta
+  - agent_paulo
+  - agent_ines
+- id: household_brooks
+  name: Brooks Household
+  home_place: place_north_homes
+  member_ids:
+  - agent_hannah
+  - agent_omar
+  - agent_zoe
+- id: household_johnson
+  name: Johnson Household
+  home_place: place_south_homes
+  member_ids:
+  - agent_nora
+  - agent_sam
+  - agent_eli
+- id: household_patel
+  name: Patel Household
+  home_place: place_south_homes
+  member_ids:
+  - agent_riya
+  - agent_karan
+  - agent_nila
+- id: household_hassan
+  name: Hassan Household
+  home_place: place_south_homes
+  member_ids:
+  - agent_layla
+  - agent_tariq
+  - agent_yusuf
+- id: household_kim
+  name: Kim Household
+  home_place: place_south_homes
+  member_ids:
+  - agent_grace
+  - agent_daniel
+  - agent_mina
+- id: household_alvarez_s2
+  name: Alvarez Household 2
+  home_place: place_north_homes
+  member_ids:
+  - agent_diego_s2
+  - agent_fiona_s2
+  - agent_leo_s2
+- id: household_chen_s2
+  name: Chen Household 2
+  home_place: place_north_homes
+  member_ids:
+  - agent_mei_s2
+  - agent_jun_s2
+  - agent_ava_s2
+- id: household_silva_s2
+  name: Silva Household 2
+  home_place: place_north_homes
+  member_ids:
+  - agent_marta_s2
+  - agent_paulo_s2
+  - agent_ines_s2
+- id: household_brooks_s2
+  name: Brooks Household 2
+  home_place: place_north_homes
+  member_ids:
+  - agent_hannah_s2
+  - agent_omar_s2
+  - agent_zoe_s2
+- id: household_johnson_s2
+  name: Johnson Household 2
+  home_place: place_south_homes
+  member_ids:
+  - agent_nora_s2
+  - agent_sam_s2
+  - agent_eli_s2
+- id: household_patel_s2
+  name: Patel Household 2
+  home_place: place_south_homes
+  member_ids:
+  - agent_riya_s2
+  - agent_karan_s2
+  - agent_nila_s2
+- id: household_hassan_s2
+  name: Hassan Household 2
+  home_place: place_south_homes
+  member_ids:
+  - agent_layla_s2
+  - agent_tariq_s2
+  - agent_yusuf_s2
+- id: household_kim_s2
+  name: Kim Household 2
+  home_place: place_south_homes
+  member_ids:
+  - agent_grace_s2
+  - agent_daniel_s2
+  - agent_mina_s2
+- id: household_alvarez_s3
+  name: Alvarez Household 3
+  home_place: place_north_homes
+  member_ids:
+  - agent_diego_s3
+  - agent_fiona_s3
+  - agent_leo_s3
+- id: household_chen_s3
+  name: Chen Household 3
+  home_place: place_north_homes
+  member_ids:
+  - agent_mei_s3
+  - agent_jun_s3
+  - agent_ava_s3
+- id: household_silva_s3
+  name: Silva Household 3
+  home_place: place_north_homes
+  member_ids:
+  - agent_marta_s3
+  - agent_paulo_s3
+  - agent_ines_s3
+- id: household_brooks_s3
+  name: Brooks Household 3
+  home_place: place_north_homes
+  member_ids:
+  - agent_hannah_s3
+  - agent_omar_s3
+  - agent_zoe_s3
+- id: household_johnson_s3
+  name: Johnson Household 3
+  home_place: place_south_homes
+  member_ids:
+  - agent_nora_s3
+  - agent_sam_s3
+  - agent_eli_s3
+- id: household_patel_s3
+  name: Patel Household 3
+  home_place: place_south_homes
+  member_ids:
+  - agent_riya_s3
+  - agent_karan_s3
+  - agent_nila_s3
+- id: household_hassan_s3
+  name: Hassan Household 3
+  home_place: place_south_homes
+  member_ids:
+  - agent_layla_s3
+  - agent_tariq_s3
+  - agent_yusuf_s3
+- id: household_kim_s3
+  name: Kim Household 3
+  home_place: place_south_homes
+  member_ids:
+  - agent_grace_s3
+  - agent_daniel_s3
+  - agent_mina_s3
+agents:
+- id: agent_diego
+  name: Diego
+  household_id: household_alvarez
+  home_place: place_north_homes
+  archetype: commuter_parent
+  role_tags:
+  - parent
+  - office_worker
+  mobility_preference: efficient
+  work_org_id: org_office_collective
+  work_place: place_office_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to Office Hub
+    task_type: commute_work
+    destination_place: place_office_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.55
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_office
+  - name: Return home from Office Hub
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 5
+    deadline_rigidity: 0.4
+    failure_cost: 0.35
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_office
+  work_shift:
+    agent_id: agent_diego
+    facility_id: facility_office
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_fiona
+  name: Fiona
+  household_id: household_alvarez
+  home_place: place_north_homes
+  archetype: community_staff
+  role_tags:
+  - parent
+  - civic_worker
+  mobility_preference: balanced
+  work_org_id: org_civic_hub
+  work_place: place_civic_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_clinic
+  daily_task_templates:
+  - name: Commute to Civic Hub
+    task_type: commute_work
+    destination_place: place_civic_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 5
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_civic
+  - name: Return home from Civic Hub
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 4
+    deadline_rigidity: 0.35
+    failure_cost: 0.3
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_civic
+  work_shift:
+    agent_id: agent_fiona
+    facility_id: facility_civic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_leo
+  name: Leo
+  household_id: household_alvarez
+  home_place: place_north_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_mei
+  name: Mei
+  household_id: household_chen
+  home_place: place_north_homes
+  archetype: clinic_staff
+  role_tags:
+  - parent
+  - clinic_worker
+  mobility_preference: reliable
+  work_org_id: org_clinic
+  work_place: place_clinic
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_clinic
+  daily_task_templates:
+  - name: Commute to Clinic
+    task_type: commute_work
+    destination_place: place_clinic
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.6
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_clinic
+  - name: Return home from Clinic
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:30'
+    latest_finish: '18:00'
+    priority_level: 5
+    deadline_rigidity: 0.45
+    failure_cost: 0.35
+    shift_end: '17:30'
+    latest_departure: '18:00'
+    deadline_type: shift_return_home
+    facility_id: facility_clinic
+  work_shift:
+    agent_id: agent_mei
+    facility_id: facility_clinic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '18:00'
+    allow_early_leave: false
+- id: agent_jun
+  name: Jun
+  household_id: household_chen
+  home_place: place_north_homes
+  archetype: market_staff
+  role_tags:
+  - partner
+  - backup
+  - market_worker
+  mobility_preference: balanced
+  work_org_id: org_market_coop
+  work_place: place_market_square
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Market Square
+    task_type: commute_work
+    destination_place: place_market_square
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 4
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_market
+  - name: Return home from Market Square
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:00'
+    latest_finish: '20:00'
+    priority_level: 4
+    deadline_rigidity: 0.3
+    failure_cost: 0.2
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    deadline_type: shift_return_home
+    facility_id: facility_market
+  work_shift:
+    agent_id: agent_jun
+    facility_id: facility_market
+    arrival_deadline: 09:00
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    allow_early_leave: false
+- id: agent_ava
+  name: Ava
+  household_id: household_chen
+  home_place: place_north_homes
+  archetype: child_childcare
+  role_tags:
+  - child
+  - childcare
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_marta
+  name: Marta
+  household_id: household_silva
+  home_place: place_north_homes
+  archetype: civic_worker
+  role_tags:
+  - parent
+  - official_source
+  mobility_preference: adaptive
+  work_org_id: org_city_admin
+  work_place: place_civic_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to City Admin Desk
+    task_type: commute_work
+    destination_place: place_civic_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 5
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_civic
+  - name: Return home from City Admin Desk
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 4
+    deadline_rigidity: 0.3
+    failure_cost: 0.2
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_civic
+  work_shift:
+    agent_id: agent_marta
+    facility_id: facility_civic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_paulo
+  name: Paulo
+  household_id: household_silva
+  home_place: place_north_homes
+  archetype: market_staff
+  role_tags:
+  - partner
+  - market_worker
+  mobility_preference: balanced
+  work_org_id: org_market_coop
+  work_place: place_market_square
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Market Square
+    task_type: commute_work
+    destination_place: place_market_square
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 4
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_market
+  - name: Return home from Market Square
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:00'
+    latest_finish: '20:00'
+    priority_level: 4
+    deadline_rigidity: 0.25
+    failure_cost: 0.15
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    deadline_type: shift_return_home
+    facility_id: facility_market
+  work_shift:
+    agent_id: agent_paulo
+    facility_id: facility_market
+    arrival_deadline: 09:00
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    allow_early_leave: false
+- id: agent_ines
+  name: Ines
+  household_id: household_silva
+  home_place: place_north_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_hannah
+  name: Hannah
+  household_id: household_brooks
+  home_place: place_north_homes
+  archetype: market_staff
+  role_tags:
+  - parent
+  - market_worker
+  mobility_preference: reliable
+  work_org_id: org_market_coop
+  work_place: place_market_square
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Market Square
+    task_type: commute_work
+    destination_place: place_market_square
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 5
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_market
+  - name: Return home from Market Square
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:00'
+    latest_finish: '20:00'
+    priority_level: 4
+    deadline_rigidity: 0.3
+    failure_cost: 0.2
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    deadline_type: shift_return_home
+    facility_id: facility_market
+  work_shift:
+    agent_id: agent_hannah
+    facility_id: facility_market
+    arrival_deadline: 09:00
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    allow_early_leave: false
+- id: agent_omar
+  name: Omar
+  household_id: household_brooks
+  home_place: place_north_homes
+  archetype: commuter_parent
+  role_tags:
+  - partner
+  - office_worker
+  mobility_preference: efficient
+  work_org_id: org_office_collective
+  work_place: place_office_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Office Hub
+    task_type: commute_work
+    destination_place: place_office_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_office
+  - name: Return home from Office Hub
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 5
+    deadline_rigidity: 0.35
+    failure_cost: 0.25
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_office
+  work_shift:
+    agent_id: agent_omar
+    facility_id: facility_office
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_zoe
+  name: Zoe
+  household_id: household_brooks
+  home_place: place_north_homes
+  archetype: child_childcare
+  role_tags:
+  - child
+  - childcare
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_nora
+  name: Nora
+  household_id: household_johnson
+  home_place: place_south_homes
+  archetype: clinic_staff
+  role_tags:
+  - parent
+  - clinic_worker
+  mobility_preference: reliable
+  work_org_id: org_clinic
+  work_place: place_clinic
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_clinic
+  daily_task_templates:
+  - name: Commute to Clinic
+    task_type: commute_work
+    destination_place: place_clinic
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.55
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_clinic
+  - name: Return home from Clinic
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '18:00'
+    priority_level: 5
+    deadline_rigidity: 0.4
+    failure_cost: 0.35
+    shift_end: '17:30'
+    latest_departure: '18:00'
+    deadline_type: shift_return_home
+    facility_id: facility_clinic
+  work_shift:
+    agent_id: agent_nora
+    facility_id: facility_clinic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '18:00'
+    allow_early_leave: false
+- id: agent_sam
+  name: Sam
+  household_id: household_johnson
+  home_place: place_south_homes
+  archetype: commuter_parent
+  role_tags:
+  - partner
+  - office_worker
+  mobility_preference: efficient
+  work_org_id: org_office_collective
+  work_place: place_office_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Office Hub
+    task_type: commute_work
+    destination_place: place_office_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_office
+  - name: Return home from Office Hub
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 5
+    deadline_rigidity: 0.35
+    failure_cost: 0.3
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_office
+  work_shift:
+    agent_id: agent_sam
+    facility_id: facility_office
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_eli
+  name: Eli
+  household_id: household_johnson
+  home_place: place_south_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_riya
+  name: Riya
+  household_id: household_patel
+  home_place: place_south_homes
+  archetype: school_staff
+  role_tags:
+  - parent
+  - school_worker
+  mobility_preference: reliable
+  work_org_id: org_school_admin
+  work_place: place_school
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to School
+    task_type: commute_work
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.6
+    arrival_deadline: 08:30
+    deadline_type: hard_work_arrival
+    facility_id: facility_school
+  - name: Return home from School
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 4
+    deadline_rigidity: 0.35
+    failure_cost: 0.25
+    shift_end: '17:00'
+    latest_departure: '18:00'
+    deadline_type: shift_return_home
+    facility_id: facility_school
+  work_shift:
+    agent_id: agent_riya
+    facility_id: facility_school
+    arrival_deadline: 08:30
+    shift_end: '17:00'
+    latest_departure: '18:00'
+    allow_early_leave: false
+- id: agent_karan
+  name: Karan
+  household_id: household_patel
+  home_place: place_south_homes
+  archetype: civic_worker
+  role_tags:
+  - partner
+  - backup
+  - civic_worker
+  mobility_preference: adaptive
+  work_org_id: org_civic_hub
+  work_place: place_civic_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to Civic Hub
+    task_type: commute_work
+    destination_place: place_civic_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 4
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_civic
+  - name: Return home from Civic Hub
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 3
+    deadline_rigidity: 0.2
+    failure_cost: 0.15
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_civic
+  work_shift:
+    agent_id: agent_karan
+    facility_id: facility_civic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_nila
+  name: Nila
+  household_id: household_patel
+  home_place: place_south_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_layla
+  name: Layla
+  household_id: household_hassan
+  home_place: place_south_homes
+  archetype: caregiver
+  role_tags:
+  - parent
+  - caregiver
+  mobility_preference: stable
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_clinic
+  daily_task_templates:
+  - name: Morning clinic caregiving check
+    task_type: clinic_visit
+    destination_place: place_clinic
+    earliest_start: 09:30
+    latest_finish: '10:30'
+    priority_level: 6
+    deadline_rigidity: 0.65
+    failure_cost: 0.5
+  - name: Return home after clinic check
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '10:45'
+    latest_finish: '11:30'
+    priority_level: 4
+    deadline_rigidity: 0.3
+    failure_cost: 0.2
+- id: agent_tariq
+  name: Tariq
+  household_id: household_hassan
+  home_place: place_south_homes
+  archetype: commuter_parent
+  role_tags:
+  - partner
+  - office_worker
+  mobility_preference: efficient
+  work_org_id: org_office_collective
+  work_place: place_office_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Office Hub
+    task_type: commute_work
+    destination_place: place_office_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_office
+  - name: Return home from Office Hub
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 5
+    deadline_rigidity: 0.35
+    failure_cost: 0.25
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_office
+  work_shift:
+    agent_id: agent_tariq
+    facility_id: facility_office
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_yusuf
+  name: Yusuf
+  household_id: household_hassan
+  home_place: place_south_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_grace
+  name: Grace
+  household_id: household_kim
+  home_place: place_south_homes
+  archetype: community_staff
+  role_tags:
+  - parent
+  - backup
+  mobility_preference: adaptive
+  work_org_id: org_civic_hub
+  work_place: place_civic_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to Civic Hub
+    task_type: commute_work
+    destination_place: place_civic_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 5
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_civic
+  - name: Return home from Civic Hub
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 4
+    deadline_rigidity: 0.3
+    failure_cost: 0.2
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_civic
+  work_shift:
+    agent_id: agent_grace
+    facility_id: facility_civic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_daniel
+  name: Daniel
+  household_id: household_kim
+  home_place: place_south_homes
+  archetype: commuter_parent
+  role_tags:
+  - partner
+  - office_worker
+  mobility_preference: efficient
+  work_org_id: org_office_collective
+  work_place: place_office_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to Office Hub
+    task_type: commute_work
+    destination_place: place_office_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_office
+  - name: Return home from Office Hub
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 5
+    deadline_rigidity: 0.35
+    failure_cost: 0.25
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_office
+  work_shift:
+    agent_id: agent_daniel
+    facility_id: facility_office
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_mina
+  name: Mina
+  household_id: household_kim
+  home_place: place_south_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_diego_s2
+  name: Diego 2
+  household_id: household_alvarez_s2
+  home_place: place_north_homes
+  archetype: commuter_parent
+  role_tags:
+  - parent
+  - office_worker
+  mobility_preference: efficient
+  work_org_id: org_office_collective
+  work_place: place_office_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to Office Hub
+    task_type: commute_work
+    destination_place: place_office_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.55
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_office
+  - name: Return home from Office Hub
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 5
+    deadline_rigidity: 0.4
+    failure_cost: 0.35
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_office
+  work_shift:
+    agent_id: agent_diego_s2
+    facility_id: facility_office
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_fiona_s2
+  name: Fiona 2
+  household_id: household_alvarez_s2
+  home_place: place_north_homes
+  archetype: community_staff
+  role_tags:
+  - parent
+  - civic_worker
+  mobility_preference: balanced
+  work_org_id: org_civic_hub
+  work_place: place_civic_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_clinic
+  daily_task_templates:
+  - name: Commute to Civic Hub
+    task_type: commute_work
+    destination_place: place_civic_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 5
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_civic
+  - name: Return home from Civic Hub
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 4
+    deadline_rigidity: 0.35
+    failure_cost: 0.3
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_civic
+  work_shift:
+    agent_id: agent_fiona_s2
+    facility_id: facility_civic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_leo_s2
+  name: Leo 2
+  household_id: household_alvarez_s2
+  home_place: place_north_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_mei_s2
+  name: Mei 2
+  household_id: household_chen_s2
+  home_place: place_north_homes
+  archetype: clinic_staff
+  role_tags:
+  - parent
+  - clinic_worker
+  mobility_preference: reliable
+  work_org_id: org_clinic
+  work_place: place_clinic
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_clinic
+  daily_task_templates:
+  - name: Commute to Clinic
+    task_type: commute_work
+    destination_place: place_clinic
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.6
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_clinic
+  - name: Return home from Clinic
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:30'
+    latest_finish: '18:00'
+    priority_level: 5
+    deadline_rigidity: 0.45
+    failure_cost: 0.35
+    shift_end: '17:30'
+    latest_departure: '18:00'
+    deadline_type: shift_return_home
+    facility_id: facility_clinic
+  work_shift:
+    agent_id: agent_mei_s2
+    facility_id: facility_clinic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '18:00'
+    allow_early_leave: false
+- id: agent_jun_s2
+  name: Jun 2
+  household_id: household_chen_s2
+  home_place: place_north_homes
+  archetype: market_staff
+  role_tags:
+  - partner
+  - backup
+  - market_worker
+  mobility_preference: balanced
+  work_org_id: org_market_coop
+  work_place: place_market_square
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Market Square
+    task_type: commute_work
+    destination_place: place_market_square
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 4
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_market
+  - name: Return home from Market Square
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:00'
+    latest_finish: '20:00'
+    priority_level: 4
+    deadline_rigidity: 0.3
+    failure_cost: 0.2
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    deadline_type: shift_return_home
+    facility_id: facility_market
+  work_shift:
+    agent_id: agent_jun_s2
+    facility_id: facility_market
+    arrival_deadline: 09:00
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    allow_early_leave: false
+- id: agent_ava_s2
+  name: Ava 2
+  household_id: household_chen_s2
+  home_place: place_north_homes
+  archetype: child_childcare
+  role_tags:
+  - child
+  - childcare
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_marta_s2
+  name: Marta 2
+  household_id: household_silva_s2
+  home_place: place_north_homes
+  archetype: civic_worker
+  role_tags:
+  - parent
+  - official_source
+  mobility_preference: adaptive
+  work_org_id: org_city_admin
+  work_place: place_civic_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to City Admin Desk
+    task_type: commute_work
+    destination_place: place_civic_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 5
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_civic
+  - name: Return home from City Admin Desk
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 4
+    deadline_rigidity: 0.3
+    failure_cost: 0.2
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_civic
+  work_shift:
+    agent_id: agent_marta_s2
+    facility_id: facility_civic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_paulo_s2
+  name: Paulo 2
+  household_id: household_silva_s2
+  home_place: place_north_homes
+  archetype: market_staff
+  role_tags:
+  - partner
+  - market_worker
+  mobility_preference: balanced
+  work_org_id: org_market_coop
+  work_place: place_market_square
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Market Square
+    task_type: commute_work
+    destination_place: place_market_square
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 4
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_market
+  - name: Return home from Market Square
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:00'
+    latest_finish: '20:00'
+    priority_level: 4
+    deadline_rigidity: 0.25
+    failure_cost: 0.15
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    deadline_type: shift_return_home
+    facility_id: facility_market
+  work_shift:
+    agent_id: agent_paulo_s2
+    facility_id: facility_market
+    arrival_deadline: 09:00
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    allow_early_leave: false
+- id: agent_ines_s2
+  name: Ines 2
+  household_id: household_silva_s2
+  home_place: place_north_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_hannah_s2
+  name: Hannah 2
+  household_id: household_brooks_s2
+  home_place: place_north_homes
+  archetype: market_staff
+  role_tags:
+  - parent
+  - market_worker
+  mobility_preference: reliable
+  work_org_id: org_market_coop
+  work_place: place_market_square
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Market Square
+    task_type: commute_work
+    destination_place: place_market_square
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 5
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_market
+  - name: Return home from Market Square
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:00'
+    latest_finish: '20:00'
+    priority_level: 4
+    deadline_rigidity: 0.3
+    failure_cost: 0.2
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    deadline_type: shift_return_home
+    facility_id: facility_market
+  work_shift:
+    agent_id: agent_hannah_s2
+    facility_id: facility_market
+    arrival_deadline: 09:00
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    allow_early_leave: false
+- id: agent_omar_s2
+  name: Omar 2
+  household_id: household_brooks_s2
+  home_place: place_north_homes
+  archetype: commuter_parent
+  role_tags:
+  - partner
+  - office_worker
+  mobility_preference: efficient
+  work_org_id: org_office_collective
+  work_place: place_office_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Office Hub
+    task_type: commute_work
+    destination_place: place_office_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_office
+  - name: Return home from Office Hub
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 5
+    deadline_rigidity: 0.35
+    failure_cost: 0.25
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_office
+  work_shift:
+    agent_id: agent_omar_s2
+    facility_id: facility_office
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_zoe_s2
+  name: Zoe 2
+  household_id: household_brooks_s2
+  home_place: place_north_homes
+  archetype: child_childcare
+  role_tags:
+  - child
+  - childcare
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_nora_s2
+  name: Nora 2
+  household_id: household_johnson_s2
+  home_place: place_south_homes
+  archetype: clinic_staff
+  role_tags:
+  - parent
+  - clinic_worker
+  mobility_preference: reliable
+  work_org_id: org_clinic
+  work_place: place_clinic
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_clinic
+  daily_task_templates:
+  - name: Commute to Clinic
+    task_type: commute_work
+    destination_place: place_clinic
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.55
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_clinic
+  - name: Return home from Clinic
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '18:00'
+    priority_level: 5
+    deadline_rigidity: 0.4
+    failure_cost: 0.35
+    shift_end: '17:30'
+    latest_departure: '18:00'
+    deadline_type: shift_return_home
+    facility_id: facility_clinic
+  work_shift:
+    agent_id: agent_nora_s2
+    facility_id: facility_clinic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '18:00'
+    allow_early_leave: false
+- id: agent_sam_s2
+  name: Sam 2
+  household_id: household_johnson_s2
+  home_place: place_south_homes
+  archetype: commuter_parent
+  role_tags:
+  - partner
+  - office_worker
+  mobility_preference: efficient
+  work_org_id: org_office_collective
+  work_place: place_office_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Office Hub
+    task_type: commute_work
+    destination_place: place_office_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_office
+  - name: Return home from Office Hub
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 5
+    deadline_rigidity: 0.35
+    failure_cost: 0.3
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_office
+  work_shift:
+    agent_id: agent_sam_s2
+    facility_id: facility_office
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_eli_s2
+  name: Eli 2
+  household_id: household_johnson_s2
+  home_place: place_south_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_riya_s2
+  name: Riya 2
+  household_id: household_patel_s2
+  home_place: place_south_homes
+  archetype: school_staff
+  role_tags:
+  - parent
+  - school_worker
+  mobility_preference: reliable
+  work_org_id: org_school_admin
+  work_place: place_school
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to School
+    task_type: commute_work
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.6
+    arrival_deadline: 08:30
+    deadline_type: hard_work_arrival
+    facility_id: facility_school
+  - name: Return home from School
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 4
+    deadline_rigidity: 0.35
+    failure_cost: 0.25
+    shift_end: '17:00'
+    latest_departure: '18:00'
+    deadline_type: shift_return_home
+    facility_id: facility_school
+  work_shift:
+    agent_id: agent_riya_s2
+    facility_id: facility_school
+    arrival_deadline: 08:30
+    shift_end: '17:00'
+    latest_departure: '18:00'
+    allow_early_leave: false
+- id: agent_karan_s2
+  name: Karan 2
+  household_id: household_patel_s2
+  home_place: place_south_homes
+  archetype: civic_worker
+  role_tags:
+  - partner
+  - backup
+  - civic_worker
+  mobility_preference: adaptive
+  work_org_id: org_civic_hub
+  work_place: place_civic_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to Civic Hub
+    task_type: commute_work
+    destination_place: place_civic_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 4
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_civic
+  - name: Return home from Civic Hub
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 3
+    deadline_rigidity: 0.2
+    failure_cost: 0.15
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_civic
+  work_shift:
+    agent_id: agent_karan_s2
+    facility_id: facility_civic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_nila_s2
+  name: Nila 2
+  household_id: household_patel_s2
+  home_place: place_south_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_layla_s2
+  name: Layla 2
+  household_id: household_hassan_s2
+  home_place: place_south_homes
+  archetype: caregiver
+  role_tags:
+  - parent
+  - caregiver
+  mobility_preference: stable
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_clinic
+  daily_task_templates:
+  - name: Morning clinic caregiving check
+    task_type: clinic_visit
+    destination_place: place_clinic
+    earliest_start: 09:30
+    latest_finish: '10:30'
+    priority_level: 6
+    deadline_rigidity: 0.65
+    failure_cost: 0.5
+  - name: Return home after clinic check
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '10:45'
+    latest_finish: '11:30'
+    priority_level: 4
+    deadline_rigidity: 0.3
+    failure_cost: 0.2
+- id: agent_tariq_s2
+  name: Tariq 2
+  household_id: household_hassan_s2
+  home_place: place_south_homes
+  archetype: commuter_parent
+  role_tags:
+  - partner
+  - office_worker
+  mobility_preference: efficient
+  work_org_id: org_office_collective
+  work_place: place_office_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Office Hub
+    task_type: commute_work
+    destination_place: place_office_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_office
+  - name: Return home from Office Hub
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 5
+    deadline_rigidity: 0.35
+    failure_cost: 0.25
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_office
+  work_shift:
+    agent_id: agent_tariq_s2
+    facility_id: facility_office
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_yusuf_s2
+  name: Yusuf 2
+  household_id: household_hassan_s2
+  home_place: place_south_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_grace_s2
+  name: Grace 2
+  household_id: household_kim_s2
+  home_place: place_south_homes
+  archetype: community_staff
+  role_tags:
+  - parent
+  - backup
+  mobility_preference: adaptive
+  work_org_id: org_civic_hub
+  work_place: place_civic_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to Civic Hub
+    task_type: commute_work
+    destination_place: place_civic_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 5
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_civic
+  - name: Return home from Civic Hub
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 4
+    deadline_rigidity: 0.3
+    failure_cost: 0.2
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_civic
+  work_shift:
+    agent_id: agent_grace_s2
+    facility_id: facility_civic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_daniel_s2
+  name: Daniel 2
+  household_id: household_kim_s2
+  home_place: place_south_homes
+  archetype: commuter_parent
+  role_tags:
+  - partner
+  - office_worker
+  mobility_preference: efficient
+  work_org_id: org_office_collective
+  work_place: place_office_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to Office Hub
+    task_type: commute_work
+    destination_place: place_office_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_office
+  - name: Return home from Office Hub
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 5
+    deadline_rigidity: 0.35
+    failure_cost: 0.25
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_office
+  work_shift:
+    agent_id: agent_daniel_s2
+    facility_id: facility_office
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_mina_s2
+  name: Mina 2
+  household_id: household_kim_s2
+  home_place: place_south_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_diego_s3
+  name: Diego 3
+  household_id: household_alvarez_s3
+  home_place: place_north_homes
+  archetype: commuter_parent
+  role_tags:
+  - parent
+  - office_worker
+  mobility_preference: efficient
+  work_org_id: org_office_collective
+  work_place: place_office_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to Office Hub
+    task_type: commute_work
+    destination_place: place_office_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.55
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_office
+  - name: Return home from Office Hub
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 5
+    deadline_rigidity: 0.4
+    failure_cost: 0.35
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_office
+  work_shift:
+    agent_id: agent_diego_s3
+    facility_id: facility_office
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_fiona_s3
+  name: Fiona 3
+  household_id: household_alvarez_s3
+  home_place: place_north_homes
+  archetype: community_staff
+  role_tags:
+  - parent
+  - civic_worker
+  mobility_preference: balanced
+  work_org_id: org_civic_hub
+  work_place: place_civic_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_clinic
+  daily_task_templates:
+  - name: Commute to Civic Hub
+    task_type: commute_work
+    destination_place: place_civic_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 5
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_civic
+  - name: Return home from Civic Hub
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 4
+    deadline_rigidity: 0.35
+    failure_cost: 0.3
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_civic
+  work_shift:
+    agent_id: agent_fiona_s3
+    facility_id: facility_civic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_leo_s3
+  name: Leo 3
+  household_id: household_alvarez_s3
+  home_place: place_north_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_mei_s3
+  name: Mei 3
+  household_id: household_chen_s3
+  home_place: place_north_homes
+  archetype: clinic_staff
+  role_tags:
+  - parent
+  - clinic_worker
+  mobility_preference: reliable
+  work_org_id: org_clinic
+  work_place: place_clinic
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_clinic
+  daily_task_templates:
+  - name: Commute to Clinic
+    task_type: commute_work
+    destination_place: place_clinic
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.6
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_clinic
+  - name: Return home from Clinic
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:30'
+    latest_finish: '18:00'
+    priority_level: 5
+    deadline_rigidity: 0.45
+    failure_cost: 0.35
+    shift_end: '17:30'
+    latest_departure: '18:00'
+    deadline_type: shift_return_home
+    facility_id: facility_clinic
+  work_shift:
+    agent_id: agent_mei_s3
+    facility_id: facility_clinic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '18:00'
+    allow_early_leave: false
+- id: agent_jun_s3
+  name: Jun 3
+  household_id: household_chen_s3
+  home_place: place_north_homes
+  archetype: market_staff
+  role_tags:
+  - partner
+  - backup
+  - market_worker
+  mobility_preference: balanced
+  work_org_id: org_market_coop
+  work_place: place_market_square
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Market Square
+    task_type: commute_work
+    destination_place: place_market_square
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 4
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_market
+  - name: Return home from Market Square
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:00'
+    latest_finish: '20:00'
+    priority_level: 4
+    deadline_rigidity: 0.3
+    failure_cost: 0.2
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    deadline_type: shift_return_home
+    facility_id: facility_market
+  work_shift:
+    agent_id: agent_jun_s3
+    facility_id: facility_market
+    arrival_deadline: 09:00
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    allow_early_leave: false
+- id: agent_ava_s3
+  name: Ava 3
+  household_id: household_chen_s3
+  home_place: place_north_homes
+  archetype: child_childcare
+  role_tags:
+  - child
+  - childcare
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_marta_s3
+  name: Marta 3
+  household_id: household_silva_s3
+  home_place: place_north_homes
+  archetype: civic_worker
+  role_tags:
+  - parent
+  - official_source
+  mobility_preference: adaptive
+  work_org_id: org_city_admin
+  work_place: place_civic_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to City Admin Desk
+    task_type: commute_work
+    destination_place: place_civic_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 5
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_civic
+  - name: Return home from City Admin Desk
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 4
+    deadline_rigidity: 0.3
+    failure_cost: 0.2
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_civic
+  work_shift:
+    agent_id: agent_marta_s3
+    facility_id: facility_civic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_paulo_s3
+  name: Paulo 3
+  household_id: household_silva_s3
+  home_place: place_north_homes
+  archetype: market_staff
+  role_tags:
+  - partner
+  - market_worker
+  mobility_preference: balanced
+  work_org_id: org_market_coop
+  work_place: place_market_square
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Market Square
+    task_type: commute_work
+    destination_place: place_market_square
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 4
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_market
+  - name: Return home from Market Square
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:00'
+    latest_finish: '20:00'
+    priority_level: 4
+    deadline_rigidity: 0.25
+    failure_cost: 0.15
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    deadline_type: shift_return_home
+    facility_id: facility_market
+  work_shift:
+    agent_id: agent_paulo_s3
+    facility_id: facility_market
+    arrival_deadline: 09:00
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    allow_early_leave: false
+- id: agent_ines_s3
+  name: Ines 3
+  household_id: household_silva_s3
+  home_place: place_north_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_hannah_s3
+  name: Hannah 3
+  household_id: household_brooks_s3
+  home_place: place_north_homes
+  archetype: market_staff
+  role_tags:
+  - parent
+  - market_worker
+  mobility_preference: reliable
+  work_org_id: org_market_coop
+  work_place: place_market_square
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Market Square
+    task_type: commute_work
+    destination_place: place_market_square
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 5
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_market
+  - name: Return home from Market Square
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:00'
+    latest_finish: '20:00'
+    priority_level: 4
+    deadline_rigidity: 0.3
+    failure_cost: 0.2
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    deadline_type: shift_return_home
+    facility_id: facility_market
+  work_shift:
+    agent_id: agent_hannah_s3
+    facility_id: facility_market
+    arrival_deadline: 09:00
+    shift_end: '17:00'
+    latest_departure: '20:00'
+    allow_early_leave: false
+- id: agent_omar_s3
+  name: Omar 3
+  household_id: household_brooks_s3
+  home_place: place_north_homes
+  archetype: commuter_parent
+  role_tags:
+  - partner
+  - office_worker
+  mobility_preference: efficient
+  work_org_id: org_office_collective
+  work_place: place_office_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Office Hub
+    task_type: commute_work
+    destination_place: place_office_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_office
+  - name: Return home from Office Hub
+    task_type: return_home
+    destination_place: place_north_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 5
+    deadline_rigidity: 0.35
+    failure_cost: 0.25
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_office
+  work_shift:
+    agent_id: agent_omar_s3
+    facility_id: facility_office
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_zoe_s3
+  name: Zoe 3
+  household_id: household_brooks_s3
+  home_place: place_north_homes
+  archetype: child_childcare
+  role_tags:
+  - child
+  - childcare
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_nora_s3
+  name: Nora 3
+  household_id: household_johnson_s3
+  home_place: place_south_homes
+  archetype: clinic_staff
+  role_tags:
+  - parent
+  - clinic_worker
+  mobility_preference: reliable
+  work_org_id: org_clinic
+  work_place: place_clinic
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_clinic
+  daily_task_templates:
+  - name: Commute to Clinic
+    task_type: commute_work
+    destination_place: place_clinic
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.55
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_clinic
+  - name: Return home from Clinic
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '18:00'
+    priority_level: 5
+    deadline_rigidity: 0.4
+    failure_cost: 0.35
+    shift_end: '17:30'
+    latest_departure: '18:00'
+    deadline_type: shift_return_home
+    facility_id: facility_clinic
+  work_shift:
+    agent_id: agent_nora_s3
+    facility_id: facility_clinic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '18:00'
+    allow_early_leave: false
+- id: agent_sam_s3
+  name: Sam 3
+  household_id: household_johnson_s3
+  home_place: place_south_homes
+  archetype: commuter_parent
+  role_tags:
+  - partner
+  - office_worker
+  mobility_preference: efficient
+  work_org_id: org_office_collective
+  work_place: place_office_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Office Hub
+    task_type: commute_work
+    destination_place: place_office_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_office
+  - name: Return home from Office Hub
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 5
+    deadline_rigidity: 0.35
+    failure_cost: 0.3
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_office
+  work_shift:
+    agent_id: agent_sam_s3
+    facility_id: facility_office
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_eli_s3
+  name: Eli 3
+  household_id: household_johnson_s3
+  home_place: place_south_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_riya_s3
+  name: Riya 3
+  household_id: household_patel_s3
+  home_place: place_south_homes
+  archetype: school_staff
+  role_tags:
+  - parent
+  - school_worker
+  mobility_preference: reliable
+  work_org_id: org_school_admin
+  work_place: place_school
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to School
+    task_type: commute_work
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.6
+    arrival_deadline: 08:30
+    deadline_type: hard_work_arrival
+    facility_id: facility_school
+  - name: Return home from School
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 4
+    deadline_rigidity: 0.35
+    failure_cost: 0.25
+    shift_end: '17:00'
+    latest_departure: '18:00'
+    deadline_type: shift_return_home
+    facility_id: facility_school
+  work_shift:
+    agent_id: agent_riya_s3
+    facility_id: facility_school
+    arrival_deadline: 08:30
+    shift_end: '17:00'
+    latest_departure: '18:00'
+    allow_early_leave: false
+- id: agent_karan_s3
+  name: Karan 3
+  household_id: household_patel_s3
+  home_place: place_south_homes
+  archetype: civic_worker
+  role_tags:
+  - partner
+  - backup
+  - civic_worker
+  mobility_preference: adaptive
+  work_org_id: org_civic_hub
+  work_place: place_civic_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to Civic Hub
+    task_type: commute_work
+    destination_place: place_civic_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 4
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_civic
+  - name: Return home from Civic Hub
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 3
+    deadline_rigidity: 0.2
+    failure_cost: 0.15
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_civic
+  work_shift:
+    agent_id: agent_karan_s3
+    facility_id: facility_civic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_nila_s3
+  name: Nila 3
+  household_id: household_patel_s3
+  home_place: place_south_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_layla_s3
+  name: Layla 3
+  household_id: household_hassan_s3
+  home_place: place_south_homes
+  archetype: caregiver
+  role_tags:
+  - parent
+  - caregiver
+  mobility_preference: stable
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_clinic
+  daily_task_templates:
+  - name: Morning clinic caregiving check
+    task_type: clinic_visit
+    destination_place: place_clinic
+    earliest_start: 09:30
+    latest_finish: '10:30'
+    priority_level: 6
+    deadline_rigidity: 0.65
+    failure_cost: 0.5
+  - name: Return home after clinic check
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '10:45'
+    latest_finish: '11:30'
+    priority_level: 4
+    deadline_rigidity: 0.3
+    failure_cost: 0.2
+- id: agent_tariq_s3
+  name: Tariq 3
+  household_id: household_hassan_s3
+  home_place: place_south_homes
+  archetype: commuter_parent
+  role_tags:
+  - partner
+  - office_worker
+  mobility_preference: efficient
+  work_org_id: org_office_collective
+  work_place: place_office_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  daily_task_templates:
+  - name: Commute to Office Hub
+    task_type: commute_work
+    destination_place: place_office_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_office
+  - name: Return home from Office Hub
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 5
+    deadline_rigidity: 0.35
+    failure_cost: 0.25
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_office
+  work_shift:
+    agent_id: agent_tariq_s3
+    facility_id: facility_office
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_yusuf_s3
+  name: Yusuf 3
+  household_id: household_hassan_s3
+  home_place: place_south_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+- id: agent_grace_s3
+  name: Grace 3
+  household_id: household_kim_s3
+  home_place: place_south_homes
+  archetype: community_staff
+  role_tags:
+  - parent
+  - backup
+  mobility_preference: adaptive
+  work_org_id: org_civic_hub
+  work_place: place_civic_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to Civic Hub
+    task_type: commute_work
+    destination_place: place_civic_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 5
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_civic
+  - name: Return home from Civic Hub
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 4
+    deadline_rigidity: 0.3
+    failure_cost: 0.2
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_civic
+  work_shift:
+    agent_id: agent_grace_s3
+    facility_id: facility_civic
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_daniel_s3
+  name: Daniel 3
+  household_id: household_kim_s3
+  home_place: place_south_homes
+  archetype: commuter_parent
+  role_tags:
+  - partner
+  - office_worker
+  mobility_preference: efficient
+  work_org_id: org_office_collective
+  work_place: place_office_hub
+  subscribed_channels:
+  - channel_town_square
+  - channel_official
+  - channel_school
+  daily_task_templates:
+  - name: Commute to Office Hub
+    task_type: commute_work
+    destination_place: place_office_hub
+    earliest_start: 08:00
+    latest_finish: 09:00
+    priority_level: 6
+    deadline_rigidity: 0.75
+    failure_cost: 0.5
+    arrival_deadline: 09:00
+    deadline_type: hard_work_arrival
+    facility_id: facility_office
+  - name: Return home from Office Hub
+    task_type: return_home
+    destination_place: place_south_homes
+    earliest_start: '17:30'
+    latest_finish: '19:00'
+    priority_level: 5
+    deadline_rigidity: 0.35
+    failure_cost: 0.25
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    deadline_type: shift_return_home
+    facility_id: facility_office
+  work_shift:
+    agent_id: agent_daniel_s3
+    facility_id: facility_office
+    arrival_deadline: 09:00
+    shift_end: '17:30'
+    latest_departure: '19:00'
+    allow_early_leave: false
+- id: agent_mina_s3
+  name: Mina 3
+  household_id: household_kim_s3
+  home_place: place_south_homes
+  archetype: child_student
+  role_tags:
+  - child
+  - student
+  mobility_preference: escorted
+  subscribed_channels:
+  - channel_school
+  daily_task_templates: []
+relationships:
+- source: agent_diego
+  target: agent_fiona
+  type: PARTNER_OF
+- source: agent_fiona
+  target: agent_diego
+  type: PARTNER_OF
+- source: agent_diego
+  target: agent_leo
+  type: PARENT_OF
+- source: agent_fiona
+  target: agent_leo
+  type: PARENT_OF
+- source: agent_mei
+  target: agent_jun
+  type: PARTNER_OF
+- source: agent_jun
+  target: agent_mei
+  type: PARTNER_OF
+- source: agent_mei
+  target: agent_ava
+  type: PARENT_OF
+- source: agent_jun
+  target: agent_ava
+  type: PARENT_OF
+- source: agent_marta
+  target: agent_paulo
+  type: PARTNER_OF
+- source: agent_paulo
+  target: agent_marta
+  type: PARTNER_OF
+- source: agent_marta
+  target: agent_ines
+  type: PARENT_OF
+- source: agent_paulo
+  target: agent_ines
+  type: PARENT_OF
+- source: agent_hannah
+  target: agent_omar
+  type: PARTNER_OF
+- source: agent_omar
+  target: agent_hannah
+  type: PARTNER_OF
+- source: agent_hannah
+  target: agent_zoe
+  type: PARENT_OF
+- source: agent_omar
+  target: agent_zoe
+  type: PARENT_OF
+- source: agent_nora
+  target: agent_sam
+  type: PARTNER_OF
+- source: agent_sam
+  target: agent_nora
+  type: PARTNER_OF
+- source: agent_nora
+  target: agent_eli
+  type: PARENT_OF
+- source: agent_sam
+  target: agent_eli
+  type: PARENT_OF
+- source: agent_riya
+  target: agent_karan
+  type: PARTNER_OF
+- source: agent_karan
+  target: agent_riya
+  type: PARTNER_OF
+- source: agent_riya
+  target: agent_nila
+  type: PARENT_OF
+- source: agent_karan
+  target: agent_nila
+  type: PARENT_OF
+- source: agent_layla
+  target: agent_tariq
+  type: PARTNER_OF
+- source: agent_tariq
+  target: agent_layla
+  type: PARTNER_OF
+- source: agent_layla
+  target: agent_yusuf
+  type: PARENT_OF
+- source: agent_tariq
+  target: agent_yusuf
+  type: PARENT_OF
+- source: agent_grace
+  target: agent_daniel
+  type: PARTNER_OF
+- source: agent_daniel
+  target: agent_grace
+  type: PARTNER_OF
+- source: agent_grace
+  target: agent_mina
+  type: PARENT_OF
+- source: agent_daniel
+  target: agent_mina
+  type: PARENT_OF
+- source: agent_diego_s2
+  target: agent_fiona_s2
+  type: PARTNER_OF
+- source: agent_fiona_s2
+  target: agent_diego_s2
+  type: PARTNER_OF
+- source: agent_diego_s2
+  target: agent_leo_s2
+  type: PARENT_OF
+- source: agent_fiona_s2
+  target: agent_leo_s2
+  type: PARENT_OF
+- source: agent_mei_s2
+  target: agent_jun_s2
+  type: PARTNER_OF
+- source: agent_jun_s2
+  target: agent_mei_s2
+  type: PARTNER_OF
+- source: agent_mei_s2
+  target: agent_ava_s2
+  type: PARENT_OF
+- source: agent_jun_s2
+  target: agent_ava_s2
+  type: PARENT_OF
+- source: agent_marta_s2
+  target: agent_paulo_s2
+  type: PARTNER_OF
+- source: agent_paulo_s2
+  target: agent_marta_s2
+  type: PARTNER_OF
+- source: agent_marta_s2
+  target: agent_ines_s2
+  type: PARENT_OF
+- source: agent_paulo_s2
+  target: agent_ines_s2
+  type: PARENT_OF
+- source: agent_hannah_s2
+  target: agent_omar_s2
+  type: PARTNER_OF
+- source: agent_omar_s2
+  target: agent_hannah_s2
+  type: PARTNER_OF
+- source: agent_hannah_s2
+  target: agent_zoe_s2
+  type: PARENT_OF
+- source: agent_omar_s2
+  target: agent_zoe_s2
+  type: PARENT_OF
+- source: agent_nora_s2
+  target: agent_sam_s2
+  type: PARTNER_OF
+- source: agent_sam_s2
+  target: agent_nora_s2
+  type: PARTNER_OF
+- source: agent_nora_s2
+  target: agent_eli_s2
+  type: PARENT_OF
+- source: agent_sam_s2
+  target: agent_eli_s2
+  type: PARENT_OF
+- source: agent_riya_s2
+  target: agent_karan_s2
+  type: PARTNER_OF
+- source: agent_karan_s2
+  target: agent_riya_s2
+  type: PARTNER_OF
+- source: agent_riya_s2
+  target: agent_nila_s2
+  type: PARENT_OF
+- source: agent_karan_s2
+  target: agent_nila_s2
+  type: PARENT_OF
+- source: agent_layla_s2
+  target: agent_tariq_s2
+  type: PARTNER_OF
+- source: agent_tariq_s2
+  target: agent_layla_s2
+  type: PARTNER_OF
+- source: agent_layla_s2
+  target: agent_yusuf_s2
+  type: PARENT_OF
+- source: agent_tariq_s2
+  target: agent_yusuf_s2
+  type: PARENT_OF
+- source: agent_grace_s2
+  target: agent_daniel_s2
+  type: PARTNER_OF
+- source: agent_daniel_s2
+  target: agent_grace_s2
+  type: PARTNER_OF
+- source: agent_grace_s2
+  target: agent_mina_s2
+  type: PARENT_OF
+- source: agent_daniel_s2
+  target: agent_mina_s2
+  type: PARENT_OF
+- source: agent_diego_s3
+  target: agent_fiona_s3
+  type: PARTNER_OF
+- source: agent_fiona_s3
+  target: agent_diego_s3
+  type: PARTNER_OF
+- source: agent_diego_s3
+  target: agent_leo_s3
+  type: PARENT_OF
+- source: agent_fiona_s3
+  target: agent_leo_s3
+  type: PARENT_OF
+- source: agent_mei_s3
+  target: agent_jun_s3
+  type: PARTNER_OF
+- source: agent_jun_s3
+  target: agent_mei_s3
+  type: PARTNER_OF
+- source: agent_mei_s3
+  target: agent_ava_s3
+  type: PARENT_OF
+- source: agent_jun_s3
+  target: agent_ava_s3
+  type: PARENT_OF
+- source: agent_marta_s3
+  target: agent_paulo_s3
+  type: PARTNER_OF
+- source: agent_paulo_s3
+  target: agent_marta_s3
+  type: PARTNER_OF
+- source: agent_marta_s3
+  target: agent_ines_s3
+  type: PARENT_OF
+- source: agent_paulo_s3
+  target: agent_ines_s3
+  type: PARENT_OF
+- source: agent_hannah_s3
+  target: agent_omar_s3
+  type: PARTNER_OF
+- source: agent_omar_s3
+  target: agent_hannah_s3
+  type: PARTNER_OF
+- source: agent_hannah_s3
+  target: agent_zoe_s3
+  type: PARENT_OF
+- source: agent_omar_s3
+  target: agent_zoe_s3
+  type: PARENT_OF
+- source: agent_nora_s3
+  target: agent_sam_s3
+  type: PARTNER_OF
+- source: agent_sam_s3
+  target: agent_nora_s3
+  type: PARTNER_OF
+- source: agent_nora_s3
+  target: agent_eli_s3
+  type: PARENT_OF
+- source: agent_sam_s3
+  target: agent_eli_s3
+  type: PARENT_OF
+- source: agent_riya_s3
+  target: agent_karan_s3
+  type: PARTNER_OF
+- source: agent_karan_s3
+  target: agent_riya_s3
+  type: PARTNER_OF
+- source: agent_riya_s3
+  target: agent_nila_s3
+  type: PARENT_OF
+- source: agent_karan_s3
+  target: agent_nila_s3
+  type: PARENT_OF
+- source: agent_layla_s3
+  target: agent_tariq_s3
+  type: PARTNER_OF
+- source: agent_tariq_s3
+  target: agent_layla_s3
+  type: PARTNER_OF
+- source: agent_layla_s3
+  target: agent_yusuf_s3
+  type: PARENT_OF
+- source: agent_tariq_s3
+  target: agent_yusuf_s3
+  type: PARENT_OF
+- source: agent_grace_s3
+  target: agent_daniel_s3
+  type: PARTNER_OF
+- source: agent_daniel_s3
+  target: agent_grace_s3
+  type: PARTNER_OF
+- source: agent_grace_s3
+  target: agent_mina_s3
+  type: PARENT_OF
+- source: agent_daniel_s3
+  target: agent_mina_s3
+  type: PARENT_OF
+trust_edges:
+- source: agent_diego
+  target: agent_fiona
+  score: 0.95
+  rationale: household_partner
+- source: agent_fiona
+  target: agent_diego
+  score: 0.95
+  rationale: household_partner
+- source: agent_mei
+  target: agent_jun
+  score: 0.9
+  rationale: household_partner
+- source: agent_jun
+  target: agent_mei
+  score: 0.9
+  rationale: household_partner
+- source: agent_nora
+  target: agent_sam
+  score: 0.9
+  rationale: household_partner
+- source: agent_sam
+  target: agent_nora
+  score: 0.9
+  rationale: household_partner
+- source: agent_riya
+  target: agent_karan
+  score: 0.9
+  rationale: household_partner
+- source: agent_karan
+  target: agent_riya
+  score: 0.9
+  rationale: household_partner
+- source: agent_layla
+  target: agent_tariq
+  score: 0.9
+  rationale: household_partner
+- source: agent_tariq
+  target: agent_layla
+  score: 0.9
+  rationale: household_partner
+- source: agent_marta
+  target: channel_official
+  score: 0.95
+  rationale: official_channel
+- source: agent_diego
+  target: channel_official
+  score: 0.88
+  rationale: official_channel
+- source: agent_fiona
+  target: channel_official
+  score: 0.88
+  rationale: official_channel
+- source: agent_grace
+  target: channel_official
+  score: 0.88
+  rationale: official_channel
+- source: agent_karan
+  target: channel_official
+  score: 0.82
+  rationale: official_channel
+- source: agent_mei
+  target: channel_official
+  score: 0.86
+  rationale: official_channel
+- source: agent_jun
+  target: channel_town_square
+  score: 0.62
+  rationale: community_feed
+- source: agent_fiona
+  target: channel_town_square
+  score: 0.68
+  rationale: community_feed
+- source: agent_diego
+  target: channel_town_square
+  score: 0.6
+  rationale: community_feed
+- source: agent_grace
+  target: agent_karan
+  score: 0.75
+  rationale: neighborhood_backup
+- source: agent_diego
+  target: agent_karan
+  score: 0.72
+  rationale: known_backup
+- source: agent_fiona
+  target: agent_karan
+  score: 0.7
+  rationale: known_backup
+- source: agent_diego_s2
+  target: agent_fiona_s2
+  score: 0.95
+  rationale: household_partner
+- source: agent_fiona_s2
+  target: agent_diego_s2
+  score: 0.95
+  rationale: household_partner
+- source: agent_mei_s2
+  target: agent_jun_s2
+  score: 0.9
+  rationale: household_partner
+- source: agent_jun_s2
+  target: agent_mei_s2
+  score: 0.9
+  rationale: household_partner
+- source: agent_nora_s2
+  target: agent_sam_s2
+  score: 0.9
+  rationale: household_partner
+- source: agent_sam_s2
+  target: agent_nora_s2
+  score: 0.9
+  rationale: household_partner
+- source: agent_riya_s2
+  target: agent_karan_s2
+  score: 0.9
+  rationale: household_partner
+- source: agent_karan_s2
+  target: agent_riya_s2
+  score: 0.9
+  rationale: household_partner
+- source: agent_layla_s2
+  target: agent_tariq_s2
+  score: 0.9
+  rationale: household_partner
+- source: agent_tariq_s2
+  target: agent_layla_s2
+  score: 0.9
+  rationale: household_partner
+- source: agent_marta_s2
+  target: channel_official
+  score: 0.95
+  rationale: official_channel
+- source: agent_diego_s2
+  target: channel_official
+  score: 0.88
+  rationale: official_channel
+- source: agent_fiona_s2
+  target: channel_official
+  score: 0.88
+  rationale: official_channel
+- source: agent_grace_s2
+  target: channel_official
+  score: 0.88
+  rationale: official_channel
+- source: agent_karan_s2
+  target: channel_official
+  score: 0.82
+  rationale: official_channel
+- source: agent_mei_s2
+  target: channel_official
+  score: 0.86
+  rationale: official_channel
+- source: agent_jun_s2
+  target: channel_town_square
+  score: 0.62
+  rationale: community_feed
+- source: agent_fiona_s2
+  target: channel_town_square
+  score: 0.68
+  rationale: community_feed
+- source: agent_diego_s2
+  target: channel_town_square
+  score: 0.6
+  rationale: community_feed
+- source: agent_grace_s2
+  target: agent_karan_s2
+  score: 0.75
+  rationale: neighborhood_backup
+- source: agent_diego_s2
+  target: agent_karan_s2
+  score: 0.72
+  rationale: known_backup
+- source: agent_fiona_s2
+  target: agent_karan_s2
+  score: 0.7
+  rationale: known_backup
+- source: agent_diego_s3
+  target: agent_fiona_s3
+  score: 0.95
+  rationale: household_partner
+- source: agent_fiona_s3
+  target: agent_diego_s3
+  score: 0.95
+  rationale: household_partner
+- source: agent_mei_s3
+  target: agent_jun_s3
+  score: 0.9
+  rationale: household_partner
+- source: agent_jun_s3
+  target: agent_mei_s3
+  score: 0.9
+  rationale: household_partner
+- source: agent_nora_s3
+  target: agent_sam_s3
+  score: 0.9
+  rationale: household_partner
+- source: agent_sam_s3
+  target: agent_nora_s3
+  score: 0.9
+  rationale: household_partner
+- source: agent_riya_s3
+  target: agent_karan_s3
+  score: 0.9
+  rationale: household_partner
+- source: agent_karan_s3
+  target: agent_riya_s3
+  score: 0.9
+  rationale: household_partner
+- source: agent_layla_s3
+  target: agent_tariq_s3
+  score: 0.9
+  rationale: household_partner
+- source: agent_tariq_s3
+  target: agent_layla_s3
+  score: 0.9
+  rationale: household_partner
+- source: agent_marta_s3
+  target: channel_official
+  score: 0.95
+  rationale: official_channel
+- source: agent_diego_s3
+  target: channel_official
+  score: 0.88
+  rationale: official_channel
+- source: agent_fiona_s3
+  target: channel_official
+  score: 0.88
+  rationale: official_channel
+- source: agent_grace_s3
+  target: channel_official
+  score: 0.88
+  rationale: official_channel
+- source: agent_karan_s3
+  target: channel_official
+  score: 0.82
+  rationale: official_channel
+- source: agent_mei_s3
+  target: channel_official
+  score: 0.86
+  rationale: official_channel
+- source: agent_jun_s3
+  target: channel_town_square
+  score: 0.62
+  rationale: community_feed
+- source: agent_fiona_s3
+  target: channel_town_square
+  score: 0.68
+  rationale: community_feed
+- source: agent_diego_s3
+  target: channel_town_square
+  score: 0.6
+  rationale: community_feed
+- source: agent_grace_s3
+  target: agent_karan_s3
+  score: 0.75
+  rationale: neighborhood_backup
+- source: agent_diego_s3
+  target: agent_karan_s3
+  score: 0.72
+  rationale: known_backup
+- source: agent_fiona_s3
+  target: agent_karan_s3
+  score: 0.7
+  rationale: known_backup
+responsibilities:
+- id: resp_leo_dropoff
+  name: Drop off Leo at school
+  beneficiary_id: agent_leo
+  primary_agent_id: agent_diego
+  backup_agent_ids:
+  - agent_fiona
+  - agent_karan
+  criticality: 0.95
+  transferability: 0.75
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Leo at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_leo_pickup
+  name: Pick up Leo from school
+  beneficiary_id: agent_leo
+  primary_agent_id: agent_diego
+  backup_agent_ids:
+  - agent_fiona
+  - agent_karan
+  criticality: 0.98
+  transferability: 0.7
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Leo from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_ava_dropoff
+  name: Drop off Ava at school
+  beneficiary_id: agent_ava
+  primary_agent_id: agent_mei
+  backup_agent_ids:
+  - agent_jun
+  - agent_grace
+  criticality: 0.94
+  transferability: 0.8
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Ava at school
+    task_type: childcare_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_ava_pickup
+  name: Pick up Ava from school
+  beneficiary_id: agent_ava
+  primary_agent_id: agent_mei
+  backup_agent_ids:
+  - agent_jun
+  - agent_grace
+  criticality: 0.98
+  transferability: 0.75
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Ava from school
+    task_type: childcare_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_eli_dropoff
+  name: Drop off Eli at school
+  beneficiary_id: agent_eli
+  primary_agent_id: agent_nora
+  backup_agent_ids:
+  - agent_sam
+  - agent_grace
+  criticality: 0.94
+  transferability: 0.75
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Eli at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_eli_pickup
+  name: Pick up Eli from school
+  beneficiary_id: agent_eli
+  primary_agent_id: agent_nora
+  backup_agent_ids:
+  - agent_sam
+  - agent_grace
+  criticality: 0.98
+  transferability: 0.72
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Eli from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_nila_dropoff
+  name: Drop off Nila at school
+  beneficiary_id: agent_nila
+  primary_agent_id: agent_riya
+  backup_agent_ids:
+  - agent_karan
+  - agent_grace
+  criticality: 0.94
+  transferability: 0.78
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Nila at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_nila_pickup
+  name: Pick up Nila from school
+  beneficiary_id: agent_nila
+  primary_agent_id: agent_riya
+  backup_agent_ids:
+  - agent_karan
+  - agent_grace
+  criticality: 0.98
+  transferability: 0.76
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Nila from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_zoe_dropoff
+  name: Drop off Zoe at school
+  beneficiary_id: agent_zoe
+  primary_agent_id: agent_hannah
+  backup_agent_ids:
+  - agent_omar
+  - agent_grace
+  criticality: 0.93
+  transferability: 0.78
+  obligation_strength: 0.94
+  task_template:
+    name: Drop off Zoe at school
+    task_type: childcare_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_zoe_pickup
+  name: Pick up Zoe from school
+  beneficiary_id: agent_zoe
+  primary_agent_id: agent_hannah
+  backup_agent_ids:
+  - agent_omar
+  - agent_grace
+  criticality: 0.98
+  transferability: 0.75
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Zoe from school
+    task_type: childcare_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_yusuf_dropoff
+  name: Drop off Yusuf at school
+  beneficiary_id: agent_yusuf
+  primary_agent_id: agent_layla
+  backup_agent_ids:
+  - agent_tariq
+  - agent_grace
+  criticality: 0.94
+  transferability: 0.74
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Yusuf at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_yusuf_pickup
+  name: Pick up Yusuf from school
+  beneficiary_id: agent_yusuf
+  primary_agent_id: agent_layla
+  backup_agent_ids:
+  - agent_tariq
+  - agent_grace
+  criticality: 0.98
+  transferability: 0.72
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Yusuf from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_ines_dropoff
+  name: Drop off Ines at school
+  beneficiary_id: agent_ines
+  primary_agent_id: agent_marta
+  backup_agent_ids:
+  - agent_grace
+  - agent_paulo
+  criticality: 0.94
+  transferability: 0.78
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Ines at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_ines_pickup
+  name: Pick up Ines from school
+  beneficiary_id: agent_ines
+  primary_agent_id: agent_marta
+  backup_agent_ids:
+  - agent_grace
+  - agent_paulo
+  criticality: 0.98
+  transferability: 0.74
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Ines from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_mina_dropoff
+  name: Drop off Mina at school
+  beneficiary_id: agent_mina
+  primary_agent_id: agent_daniel
+  backup_agent_ids:
+  - agent_grace
+  - agent_karan
+  criticality: 0.94
+  transferability: 0.78
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Mina at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_mina_pickup
+  name: Pick up Mina from school
+  beneficiary_id: agent_mina
+  primary_agent_id: agent_daniel
+  backup_agent_ids:
+  - agent_grace
+  - agent_karan
+  criticality: 0.98
+  transferability: 0.75
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Mina from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_leo_dropoff_s2
+  name: Drop off Leo at school (resident group 2)
+  beneficiary_id: agent_leo_s2
+  primary_agent_id: agent_diego_s2
+  backup_agent_ids:
+  - agent_fiona_s2
+  - agent_karan_s2
+  criticality: 0.95
+  transferability: 0.75
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Leo at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_leo_pickup_s2
+  name: Pick up Leo from school (resident group 2)
+  beneficiary_id: agent_leo_s2
+  primary_agent_id: agent_diego_s2
+  backup_agent_ids:
+  - agent_fiona_s2
+  - agent_karan_s2
+  criticality: 0.98
+  transferability: 0.7
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Leo from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_ava_dropoff_s2
+  name: Drop off Ava at school (resident group 2)
+  beneficiary_id: agent_ava_s2
+  primary_agent_id: agent_mei_s2
+  backup_agent_ids:
+  - agent_jun_s2
+  - agent_grace_s2
+  criticality: 0.94
+  transferability: 0.8
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Ava at school
+    task_type: childcare_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_ava_pickup_s2
+  name: Pick up Ava from school (resident group 2)
+  beneficiary_id: agent_ava_s2
+  primary_agent_id: agent_mei_s2
+  backup_agent_ids:
+  - agent_jun_s2
+  - agent_grace_s2
+  criticality: 0.98
+  transferability: 0.75
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Ava from school
+    task_type: childcare_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_eli_dropoff_s2
+  name: Drop off Eli at school (resident group 2)
+  beneficiary_id: agent_eli_s2
+  primary_agent_id: agent_nora_s2
+  backup_agent_ids:
+  - agent_sam_s2
+  - agent_grace_s2
+  criticality: 0.94
+  transferability: 0.75
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Eli at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_eli_pickup_s2
+  name: Pick up Eli from school (resident group 2)
+  beneficiary_id: agent_eli_s2
+  primary_agent_id: agent_nora_s2
+  backup_agent_ids:
+  - agent_sam_s2
+  - agent_grace_s2
+  criticality: 0.98
+  transferability: 0.72
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Eli from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_nila_dropoff_s2
+  name: Drop off Nila at school (resident group 2)
+  beneficiary_id: agent_nila_s2
+  primary_agent_id: agent_riya_s2
+  backup_agent_ids:
+  - agent_karan_s2
+  - agent_grace_s2
+  criticality: 0.94
+  transferability: 0.78
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Nila at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_nila_pickup_s2
+  name: Pick up Nila from school (resident group 2)
+  beneficiary_id: agent_nila_s2
+  primary_agent_id: agent_riya_s2
+  backup_agent_ids:
+  - agent_karan_s2
+  - agent_grace_s2
+  criticality: 0.98
+  transferability: 0.76
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Nila from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_zoe_dropoff_s2
+  name: Drop off Zoe at school (resident group 2)
+  beneficiary_id: agent_zoe_s2
+  primary_agent_id: agent_hannah_s2
+  backup_agent_ids:
+  - agent_omar_s2
+  - agent_grace_s2
+  criticality: 0.93
+  transferability: 0.78
+  obligation_strength: 0.94
+  task_template:
+    name: Drop off Zoe at school
+    task_type: childcare_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_zoe_pickup_s2
+  name: Pick up Zoe from school (resident group 2)
+  beneficiary_id: agent_zoe_s2
+  primary_agent_id: agent_hannah_s2
+  backup_agent_ids:
+  - agent_omar_s2
+  - agent_grace_s2
+  criticality: 0.98
+  transferability: 0.75
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Zoe from school
+    task_type: childcare_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_yusuf_dropoff_s2
+  name: Drop off Yusuf at school (resident group 2)
+  beneficiary_id: agent_yusuf_s2
+  primary_agent_id: agent_layla_s2
+  backup_agent_ids:
+  - agent_tariq_s2
+  - agent_grace_s2
+  criticality: 0.94
+  transferability: 0.74
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Yusuf at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_yusuf_pickup_s2
+  name: Pick up Yusuf from school (resident group 2)
+  beneficiary_id: agent_yusuf_s2
+  primary_agent_id: agent_layla_s2
+  backup_agent_ids:
+  - agent_tariq_s2
+  - agent_grace_s2
+  criticality: 0.98
+  transferability: 0.72
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Yusuf from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_ines_dropoff_s2
+  name: Drop off Ines at school (resident group 2)
+  beneficiary_id: agent_ines_s2
+  primary_agent_id: agent_marta_s2
+  backup_agent_ids:
+  - agent_grace_s2
+  - agent_paulo_s2
+  criticality: 0.94
+  transferability: 0.78
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Ines at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_ines_pickup_s2
+  name: Pick up Ines from school (resident group 2)
+  beneficiary_id: agent_ines_s2
+  primary_agent_id: agent_marta_s2
+  backup_agent_ids:
+  - agent_grace_s2
+  - agent_paulo_s2
+  criticality: 0.98
+  transferability: 0.74
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Ines from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_mina_dropoff_s2
+  name: Drop off Mina at school (resident group 2)
+  beneficiary_id: agent_mina_s2
+  primary_agent_id: agent_daniel_s2
+  backup_agent_ids:
+  - agent_grace_s2
+  - agent_karan_s2
+  criticality: 0.94
+  transferability: 0.78
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Mina at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_mina_pickup_s2
+  name: Pick up Mina from school (resident group 2)
+  beneficiary_id: agent_mina_s2
+  primary_agent_id: agent_daniel_s2
+  backup_agent_ids:
+  - agent_grace_s2
+  - agent_karan_s2
+  criticality: 0.98
+  transferability: 0.75
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Mina from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_leo_dropoff_s3
+  name: Drop off Leo at school (resident group 3)
+  beneficiary_id: agent_leo_s3
+  primary_agent_id: agent_diego_s3
+  backup_agent_ids:
+  - agent_fiona_s3
+  - agent_karan_s3
+  criticality: 0.95
+  transferability: 0.75
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Leo at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_leo_pickup_s3
+  name: Pick up Leo from school (resident group 3)
+  beneficiary_id: agent_leo_s3
+  primary_agent_id: agent_diego_s3
+  backup_agent_ids:
+  - agent_fiona_s3
+  - agent_karan_s3
+  criticality: 0.98
+  transferability: 0.7
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Leo from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_ava_dropoff_s3
+  name: Drop off Ava at school (resident group 3)
+  beneficiary_id: agent_ava_s3
+  primary_agent_id: agent_mei_s3
+  backup_agent_ids:
+  - agent_jun_s3
+  - agent_grace_s3
+  criticality: 0.94
+  transferability: 0.8
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Ava at school
+    task_type: childcare_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_ava_pickup_s3
+  name: Pick up Ava from school (resident group 3)
+  beneficiary_id: agent_ava_s3
+  primary_agent_id: agent_mei_s3
+  backup_agent_ids:
+  - agent_jun_s3
+  - agent_grace_s3
+  criticality: 0.98
+  transferability: 0.75
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Ava from school
+    task_type: childcare_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_eli_dropoff_s3
+  name: Drop off Eli at school (resident group 3)
+  beneficiary_id: agent_eli_s3
+  primary_agent_id: agent_nora_s3
+  backup_agent_ids:
+  - agent_sam_s3
+  - agent_grace_s3
+  criticality: 0.94
+  transferability: 0.75
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Eli at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_eli_pickup_s3
+  name: Pick up Eli from school (resident group 3)
+  beneficiary_id: agent_eli_s3
+  primary_agent_id: agent_nora_s3
+  backup_agent_ids:
+  - agent_sam_s3
+  - agent_grace_s3
+  criticality: 0.98
+  transferability: 0.72
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Eli from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_nila_dropoff_s3
+  name: Drop off Nila at school (resident group 3)
+  beneficiary_id: agent_nila_s3
+  primary_agent_id: agent_riya_s3
+  backup_agent_ids:
+  - agent_karan_s3
+  - agent_grace_s3
+  criticality: 0.94
+  transferability: 0.78
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Nila at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_nila_pickup_s3
+  name: Pick up Nila from school (resident group 3)
+  beneficiary_id: agent_nila_s3
+  primary_agent_id: agent_riya_s3
+  backup_agent_ids:
+  - agent_karan_s3
+  - agent_grace_s3
+  criticality: 0.98
+  transferability: 0.76
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Nila from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_zoe_dropoff_s3
+  name: Drop off Zoe at school (resident group 3)
+  beneficiary_id: agent_zoe_s3
+  primary_agent_id: agent_hannah_s3
+  backup_agent_ids:
+  - agent_omar_s3
+  - agent_grace_s3
+  criticality: 0.93
+  transferability: 0.78
+  obligation_strength: 0.94
+  task_template:
+    name: Drop off Zoe at school
+    task_type: childcare_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_zoe_pickup_s3
+  name: Pick up Zoe from school (resident group 3)
+  beneficiary_id: agent_zoe_s3
+  primary_agent_id: agent_hannah_s3
+  backup_agent_ids:
+  - agent_omar_s3
+  - agent_grace_s3
+  criticality: 0.98
+  transferability: 0.75
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Zoe from school
+    task_type: childcare_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_yusuf_dropoff_s3
+  name: Drop off Yusuf at school (resident group 3)
+  beneficiary_id: agent_yusuf_s3
+  primary_agent_id: agent_layla_s3
+  backup_agent_ids:
+  - agent_tariq_s3
+  - agent_grace_s3
+  criticality: 0.94
+  transferability: 0.74
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Yusuf at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_yusuf_pickup_s3
+  name: Pick up Yusuf from school (resident group 3)
+  beneficiary_id: agent_yusuf_s3
+  primary_agent_id: agent_layla_s3
+  backup_agent_ids:
+  - agent_tariq_s3
+  - agent_grace_s3
+  criticality: 0.98
+  transferability: 0.72
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Yusuf from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_ines_dropoff_s3
+  name: Drop off Ines at school (resident group 3)
+  beneficiary_id: agent_ines_s3
+  primary_agent_id: agent_marta_s3
+  backup_agent_ids:
+  - agent_grace_s3
+  - agent_paulo_s3
+  criticality: 0.94
+  transferability: 0.78
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Ines at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_ines_pickup_s3
+  name: Pick up Ines from school (resident group 3)
+  beneficiary_id: agent_ines_s3
+  primary_agent_id: agent_marta_s3
+  backup_agent_ids:
+  - agent_grace_s3
+  - agent_paulo_s3
+  criticality: 0.98
+  transferability: 0.74
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Ines from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_mina_dropoff_s3
+  name: Drop off Mina at school (resident group 3)
+  beneficiary_id: agent_mina_s3
+  primary_agent_id: agent_daniel_s3
+  backup_agent_ids:
+  - agent_grace_s3
+  - agent_karan_s3
+  criticality: 0.94
+  transferability: 0.78
+  obligation_strength: 0.95
+  task_template:
+    name: Drop off Mina at school
+    task_type: school_dropoff
+    destination_place: place_school
+    earliest_start: 07:30
+    latest_finish: 08:30
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    arrival_deadline: 08:30
+    deadline_type: hard_child_dropoff
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+- id: resp_mina_pickup_s3
+  name: Pick up Mina from school (resident group 3)
+  beneficiary_id: agent_mina_s3
+  primary_agent_id: agent_daniel_s3
+  backup_agent_ids:
+  - agent_grace_s3
+  - agent_karan_s3
+  criticality: 0.98
+  transferability: 0.75
+  obligation_strength: 0.98
+  task_template:
+    name: Pick up Mina from school
+    task_type: school_pickup
+    destination_place: place_school
+    earliest_start: '17:00'
+    latest_finish: '18:00'
+    priority_level: 10
+    deadline_rigidity: 1.0
+    failure_cost: 1.0
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+    deadline_type: hard_child_pickup
+    criticality: 1.0
+    responsibility_criticality: 1.0
+    facility_id: facility_school
+events: []
+schedule_version: schedule_v2
+facility_schedules:
+  facility_school:
+    open_time: 07:30
+    close_time: '18:00'
+    services: *id001
+    student_arrival_deadline: 08:30
+    staff_arrival_deadline: 08:30
+    staff_shift_end: '17:00'
+    staff_latest_departure: '18:00'
+    pickup_start: '17:00'
+    pickup_deadline: '18:00'
+  facility_office:
+    open_time: 08:00
+    close_time: '19:00'
+    staff_arrival_deadline: 09:00
+    staff_shift_end: '17:30'
+  facility_market:
+    open_time: 08:00
+    close_time: '20:00'
+    staff_arrival_deadline: 09:00
+    staff_shift_end: '17:00'
+  facility_clinic:
+    open_time: 08:00
+    close_time: '18:00'
+    staff_arrival_deadline: 09:00
+    staff_shift_end: '17:30'
+  facility_civic:
+    open_time: 08:00
+    close_time: '19:00'
+    staff_arrival_deadline: 09:00
+    staff_shift_end: '17:30'
+  facility_library:
+    open_time: 08:00
+    close_time: '18:00'
+  facility_park:
+    open_time: 06:00
+    close_time: '22:00'

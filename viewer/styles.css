@@ -1,0 +1,395 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f8fa;
+  --topbar: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f1f4f7;
+  --line: #d4dde5;
+  --text: #17212b;
+  --muted: #60707c;
+  --map-bg: #f7f9fb;
+  --brand-bg: #e8f0f4;
+  --brand-line: #cbd8df;
+  --button-bg: #ffffff;
+  --ghost-bg: #f2f5f8;
+  --card-bg: #f8fafb;
+  --card-text: #2b3741;
+  --pill-bg: #edf2f5;
+  --pill-line: #d5e0e6;
+  --pill-text: #2f3b45;
+  --overlay-bg: rgba(255, 255, 255, 0.92);
+  --accent: #f0b44c;
+  --accent-2: #63b3d9;
+  --danger: #e95c4a;
+  --ok: #6bc06f;
+  --shadow: rgba(34, 46, 58, 0.16);
+}
+
+body[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121417;
+  --topbar: #161a1f;
+  --panel: #1d2228;
+  --panel-2: #252b31;
+  --line: #3a424b;
+  --text: #f0f4f2;
+  --muted: #9aa7a3;
+  --map-bg: #0f1215;
+  --brand-bg: #26333a;
+  --brand-line: #42505a;
+  --button-bg: #252b31;
+  --ghost-bg: #20262c;
+  --card-bg: #20262c;
+  --card-text: #cbd5d1;
+  --pill-bg: #2d343c;
+  --pill-line: #424c56;
+  --pill-text: #d9e0dd;
+  --overlay-bg: rgba(20, 24, 28, 0.88);
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100%;
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) auto auto;
+  gap: 18px;
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--topbar);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: var(--brand-bg);
+  color: var(--accent);
+  font-weight: 800;
+  border: 1px solid var(--brand-line);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.controls {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+
+.control {
+  display: grid;
+  gap: 4px;
+}
+
+.control span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.control.small select {
+  width: 82px;
+  min-width: 82px;
+}
+
+select,
+button {
+  min-height: 34px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--button-bg);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+select {
+  min-width: 230px;
+  padding: 0 10px;
+}
+
+button {
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: var(--accent);
+  border-color: #f2c16c;
+  color: #21170a;
+  font-weight: 750;
+}
+
+.ghost-button {
+  background: var(--ghost-bg);
+}
+
+.clock {
+  justify-self: end;
+  min-width: 170px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.clock span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.clock strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 16px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  min-height: 0;
+}
+
+.workspace.panel-collapsed {
+  grid-template-columns: 1fr 0;
+}
+
+.map-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: var(--map-bg);
+}
+
+#mapCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.loading-overlay {
+  position: absolute;
+  inset: 16px auto auto 16px;
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--overlay-bg);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.loading-overlay span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.loading-overlay.hidden {
+  display: none;
+}
+
+.side-panel {
+  overflow: auto;
+  overflow-x: hidden;
+  min-width: 0;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+}
+
+.workspace.panel-collapsed .side-panel {
+  display: none;
+}
+
+.panel-section {
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-section h2,
+.panel-section h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+.panel-section p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: 13px;
+}
+
+.event-list,
+.message-list,
+.agent-details {
+  display: grid;
+  gap: 8px;
+}
+
+.event-card,
+.message-card,
+.agent-card {
+  min-width: 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+}
+
+.event-card strong,
+.message-card strong,
+.agent-card strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+.event-card p,
+.message-card p,
+.agent-card p {
+  margin: 0;
+  color: var(--card-text);
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.pill {
+  max-width: 100%;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-line);
+  color: var(--pill-text);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.pill.warn {
+  background: rgba(233, 92, 74, 0.16);
+  border-color: rgba(233, 92, 74, 0.55);
+  color: #ffb0a7;
+}
+
+.pill.ok {
+  background: rgba(107, 192, 111, 0.16);
+  border-color: rgba(107, 192, 111, 0.55);
+  color: #bde8bf;
+}
+
+.timeline {
+  padding: 10px 18px 14px;
+  background: var(--topbar);
+  border-top: 1px solid var(--line);
+}
+
+#timeSlider {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.timeline-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+body.cinematic .side-panel,
+body.cinematic .brand p,
+body.cinematic #panelButton {
+  display: none;
+}
+
+body.cinematic .workspace {
+  grid-template-columns: 1fr;
+}
+
+body.cinematic .topbar {
+  grid-template-columns: minmax(220px, 1fr) auto;
+}
+
+body.cinematic .controls {
+  justify-self: end;
+}
+
+@media (max-width: 1000px) {
+  .topbar {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    justify-content: start;
+    flex-wrap: wrap;
+  }
+
+  .clock {
+    justify-self: start;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(480px, 1fr) auto;
+  }
+
+  .side-panel {
+    max-height: 360px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}

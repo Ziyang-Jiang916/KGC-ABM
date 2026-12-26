@@ -1,0 +1,15 @@
+{
+  "branch_id": "day4_B_caregiver_unavailable_private_dm",
+  "branches": ["B_caregiver_unavailable"],
+  "event_id": "day4_B_mei_clinic_late_shift",
+  "event_type": "agent_unavailability",
+  "agent_id": "agent_mei",
+  "agent_name": "Mei",
+  "start_at": "16:40",
+  "unavailable_until": "18:10",
+  "target_responsibility_id": "resp_ava_pickup",
+  "target_child_id": "agent_ava",
+  "preferred_backup_agent_id": "agent_jun",
+  "fallback_backup_agent_id": "agent_grace",
+  "note": "Urgent clinic handoff or emergency staff meeting keeps Mei at Community Clinic until 18:10. Mei must request a backup pickup for Ava via private DirectMessage to agent_jun (preferred) or agent_grace (fallback)."
+}

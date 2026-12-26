@@ -1,0 +1,11 @@
+{
+  "event_id": "event_developer_upper_connector_probe",
+  "name": "Developer probe on upper connector",
+  "route_id": "route_office_market",
+  "severity": "high",
+  "start_at": "2026-05-04T11:00:00",
+  "end_at": "2026-05-04T13:00:00",
+  "reliability": 0.25,
+  "travel_time_multiplier": 2.5,
+  "description": "Developer injected route disruption for audit-mode intervention testing."
+}
